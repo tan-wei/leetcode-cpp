@@ -70,13 +70,11 @@ inline TreeNode* to_tree(const std::vector<std::optional<int>>& vals) {
     while (!q.empty() && i < vals.size()) {
         TreeNode* node = q.front();
         q.pop();
-        if (i < vals.size()) {
-            if (vals[i].has_value()) {
-                node->left = new TreeNode(vals[i].value());
-                q.push(node->left);
-            }
-            ++i;
+        if (vals[i].has_value()) {
+            node->left = new TreeNode(vals[i].value());
+            q.push(node->left);
         }
+        ++i;
         if (i < vals.size()) {
             if (vals[i].has_value()) {
                 node->right = new TreeNode(vals[i].value());
