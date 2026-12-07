@@ -21,7 +21,10 @@ set(CMAKE_FIND_PACKAGE_PREFER_CONFIG ON)
 set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
 set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_EXTENSIONS OFF)
-set(CMAKE_CXX_SCAN_FOR_MODULES ON)
+# This project does not use C++20 modules; keep scanning OFF so CMake 4.5+ does
+# not synthesize `import std` targets (which fail on broken distro
+# `libc++.modules.json` manifests and break `msvc-code-analysis-action`).
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_VERIFY_INTERFACE_HEADER_SETS ON)
 set(CMAKE_VERIFY_PRIVATE_HEADER_SETS ON)
 set(CMAKE_LINK_WHAT_YOU_USE TRUE)
