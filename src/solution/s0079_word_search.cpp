@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-17 22:38:50
- * Last Modified Date: 2026-11-17 23:30:48
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -128,7 +128,7 @@ TEST(Problem0079, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, Example2) {
@@ -140,7 +140,7 @@ TEST(Problem0079, Example2) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, Example3) {
@@ -152,7 +152,7 @@ TEST(Problem0079, Example3) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, AdditionalCaseSingleCellMatch) {
@@ -163,7 +163,7 @@ TEST(Problem0079, AdditionalCaseSingleCellMatch) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, AdditionalCaseSingleCellMismatch) {
@@ -174,7 +174,7 @@ TEST(Problem0079, AdditionalCaseSingleCellMismatch) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, AdditionalCaseWordTooLong) {
@@ -185,7 +185,7 @@ TEST(Problem0079, AdditionalCaseWordTooLong) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, AdditionalCaseSingleRowBoard) {
@@ -196,7 +196,7 @@ TEST(Problem0079, AdditionalCaseSingleRowBoard) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 TEST(Problem0079, AdditionalCaseSingleColBoard) {
@@ -207,20 +207,19 @@ TEST(Problem0079, AdditionalCaseSingleColBoard) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
-TEST(Problem0079, AdditionalCaseBacktrackingResetTest) {
+TEST(Problem0079, AdditionalCaseBacktrackingReset) {
     Solution solution;
 
     vector<vector<char>> board = {
         {'C', 'A', 'A'}, {'A', 'A', 'A'}, {'B', 'C', 'D'}};
-
     auto word = "AAB"s;
 
     auto result = true;
 
-    EXPECT_EQ(solution.exist(board, word), result);
+    ASSERT_EQ(solution.exist(board, word), result);
 }
 
 #endif

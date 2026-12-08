@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-25 10:51:50
- * Last Modified Date: 2026-10-25 18:30:25
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -88,7 +88,7 @@ TEST(Problem0056, Example1) {
 
     vector<vector<int>> result = {{1, 6}, {8, 10}, {15, 18}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, Example2) {
@@ -98,7 +98,7 @@ TEST(Problem0056, Example2) {
 
     vector<vector<int>> result = {{1, 5}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, Example3) {
@@ -108,17 +108,17 @@ TEST(Problem0056, Example3) {
 
     vector<vector<int>> result = {{1, 7}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
-TEST(Problem0056, SingleInterval) {
+TEST(Problem0056, AdditionalCaseSingleInterval) {
     Solution solution;
 
     vector<vector<int>> intervals = {{2, 5}};
 
     vector<vector<int>> result = {{2, 5}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseNoOverlapDiscrete) {
@@ -128,7 +128,7 @@ TEST(Problem0056, AdditionalCaseNoOverlapDiscrete) {
 
     vector<vector<int>> result = {{1, 2}, {3, 4}, {5, 6}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseFullyContained) {
@@ -138,7 +138,7 @@ TEST(Problem0056, AdditionalCaseFullyContained) {
 
     vector<vector<int>> result = {{1, 10}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseMultipleOverlapMergeOne) {
@@ -148,7 +148,7 @@ TEST(Problem0056, AdditionalCaseMultipleOverlapMergeOne) {
 
     vector<vector<int>> result = {{1, 8}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseAllSameIntervals) {
@@ -158,7 +158,7 @@ TEST(Problem0056, AdditionalCaseAllSameIntervals) {
 
     vector<vector<int>> result = {{5, 7}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseZeroValueInterval) {
@@ -168,7 +168,7 @@ TEST(Problem0056, AdditionalCaseZeroValueInterval) {
 
     vector<vector<int>> result = {{0, 2}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseReverseOrderInput) {
@@ -178,7 +178,7 @@ TEST(Problem0056, AdditionalCaseReverseOrderInput) {
 
     vector<vector<int>> result = {{1, 2}, {3, 5}, {7, 9}, {10, 12}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 TEST(Problem0056, AdditionalCaseTwoGroupOverlap) {
@@ -188,7 +188,7 @@ TEST(Problem0056, AdditionalCaseTwoGroupOverlap) {
 
     vector<vector<int>> result = {{0, 5}, {7, 10}};
 
-    EXPECT_EQ(solution.merge(intervals), result);
+    ASSERT_EQ(solution.merge(intervals), result);
 }
 
 #endif

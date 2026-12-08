@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-23 18:54:53
- * Last Modified Date: 2026-10-23 20:51:45
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -104,7 +104,7 @@ TEST(Problem0054, Example1) {
 
     vector<int> result = {1, 2, 3, 6, 9, 8, 7, 4, 5};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, Example2) {
@@ -114,7 +114,7 @@ TEST(Problem0054, Example2) {
 
     vector<int> result = {1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseSingleElement) {
@@ -124,7 +124,7 @@ TEST(Problem0054, AdditionalCaseSingleElement) {
 
     vector<int> result = {5};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseSingleRow) {
@@ -134,7 +134,7 @@ TEST(Problem0054, AdditionalCaseSingleRow) {
 
     vector<int> result = {1, 2, 3, 4, 5};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseSingleColumn) {
@@ -144,7 +144,7 @@ TEST(Problem0054, AdditionalCaseSingleColumn) {
 
     vector<int> result = {1, 2, 3, 4};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseTwoRowsManyCols) {
@@ -154,7 +154,7 @@ TEST(Problem0054, AdditionalCaseTwoRowsManyCols) {
 
     vector<int> result = {1, 2, 3, 6, 5, 4};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseTwoColsManyRows) {
@@ -164,7 +164,7 @@ TEST(Problem0054, AdditionalCaseTwoColsManyRows) {
 
     vector<int> result = {1, 2, 4, 6, 5, 3};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseNegativeNumbers) {
@@ -174,7 +174,7 @@ TEST(Problem0054, AdditionalCaseNegativeNumbers) {
 
     vector<int> result = {-1, -2, -4, -3};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 TEST(Problem0054, AdditionalCaseTwoByTwo) {
@@ -184,7 +184,7 @@ TEST(Problem0054, AdditionalCaseTwoByTwo) {
 
     vector<int> result = {10, 20, 40, 30};
 
-    EXPECT_EQ(solution.spiralOrder(matrix), result);
+    ASSERT_EQ(solution.spiralOrder(matrix), result);
 }
 
 #endif

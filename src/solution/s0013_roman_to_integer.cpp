@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-12 23:11:52
- * Last Modified Date: 2026-09-29 15:50:47
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -128,7 +128,7 @@ TEST(Problem0013, Example1) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.romanToInt(s), result);
+    ASSERT_EQ(solution.romanToInt(s), result);
 }
 
 TEST(Problem0013, Example2) {
@@ -138,7 +138,7 @@ TEST(Problem0013, Example2) {
 
     auto result = 58;
 
-    EXPECT_EQ(solution.romanToInt(s), result);
+    ASSERT_EQ(solution.romanToInt(s), result);
 }
 
 TEST(Problem0013, Example3) {
@@ -148,7 +148,7 @@ TEST(Problem0013, Example3) {
 
     auto result = 1'994;
 
-    EXPECT_EQ(solution.romanToInt(s), result);
+    ASSERT_EQ(solution.romanToInt(s), result);
 }
 
 TEST(Problem0013, AdditionalCaseSubtractiveForms) {
@@ -158,7 +158,7 @@ TEST(Problem0013, AdditionalCaseSubtractiveForms) {
 
     auto result = 449;
 
-    EXPECT_EQ(solution.romanToInt(s), result);
+    ASSERT_EQ(solution.romanToInt(s), result);
 }
 
 TEST(Problem0013, AdditionalCaseStandaloneSymbols) {
@@ -168,7 +168,7 @@ TEST(Problem0013, AdditionalCaseStandaloneSymbols) {
 
     auto result = 621;
 
-    EXPECT_EQ(solution.romanToInt(s), result);
+    ASSERT_EQ(solution.romanToInt(s), result);
 }
 
 #endif

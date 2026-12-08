@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-08 09:53:17
- * Last Modified Date: 2026-11-08 10:42:19
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -68,7 +68,7 @@ TEST(Problem0070, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.climbStairs(n), result);
+    ASSERT_EQ(solution.climbStairs(n), result);
 }
 
 TEST(Problem0070, Example2) {
@@ -78,7 +78,7 @@ TEST(Problem0070, Example2) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.climbStairs(n), result);
+    ASSERT_EQ(solution.climbStairs(n), result);
 }
 
 #endif

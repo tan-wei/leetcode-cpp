@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-06 20:47:25
- * Last Modified Date: 2026-11-06 22:28:35
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -167,7 +167,7 @@ TEST(Problem0068, Example1) {
     vector<string> result = {
         "This    is    an", "example  of text", "justification.  "};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, Example2) {
@@ -180,7 +180,7 @@ TEST(Problem0068, Example2) {
     vector<string> result = {
         "What   must   be", "acknowledgment  ", "shall be        "};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, Example3) {
@@ -196,7 +196,7 @@ TEST(Problem0068, Example3) {
         "Science  is  what we", "understand      well", "enough to explain to",
         "a  computer.  Art is", "everything  else  we", "do                  "};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, AdditionalCaseSingleWordExactWidth) {
@@ -207,7 +207,7 @@ TEST(Problem0068, AdditionalCaseSingleWordExactWidth) {
 
     vector<string> result = {"Hello"};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, AdditionalCaseSingleWordNeedTrailingSpace) {
@@ -218,7 +218,7 @@ TEST(Problem0068, AdditionalCaseSingleWordNeedTrailingSpace) {
 
     vector<string> result = {"Hi  "};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, AdditionalCaseTwoWordsSingleLineLeft) {
@@ -229,7 +229,7 @@ TEST(Problem0068, AdditionalCaseTwoWordsSingleLineLeft) {
 
     vector<string> result = {"a b  "};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, AdditionalCaseTwoWordsFullJustify) {
@@ -240,7 +240,7 @@ TEST(Problem0068, AdditionalCaseTwoWordsFullJustify) {
 
     vector<string> result = {"a   b", "cdefg"};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, AdditionalCaseOneLineLeftJustify) {
@@ -251,7 +251,7 @@ TEST(Problem0068, AdditionalCaseOneLineLeftJustify) {
 
     vector<string> result = {"one two three       "};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 TEST(Problem0068, AdditionalCaseExactFitNoPadding) {
@@ -262,7 +262,7 @@ TEST(Problem0068, AdditionalCaseExactFitNoPadding) {
 
     vector<string> result = {"ab cd"};
 
-    EXPECT_EQ(solution.fullJustify(words, maxWidth), result);
+    ASSERT_EQ(solution.fullJustify(words, maxWidth), result);
 }
 
 #endif

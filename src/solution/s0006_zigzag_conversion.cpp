@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-05 15:25:47
- * Last Modified Date: 2026-09-29 14:52:50
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -93,7 +93,7 @@ TEST(Problem0006, Example1) {
 
     auto result = "PAHNAPLSIIGYIR"s;
 
-    EXPECT_EQ(solution.convert(s, numRows), result);
+    ASSERT_EQ(solution.convert(s, numRows), result);
 }
 
 TEST(Problem0006, Example2) {
@@ -104,7 +104,18 @@ TEST(Problem0006, Example2) {
 
     auto result = "PINALSIGYAHRPI"s;
 
-    EXPECT_EQ(solution.convert(s, numRows), result);
+    ASSERT_EQ(solution.convert(s, numRows), result);
+}
+
+TEST(Problem0006, Example3) {
+    Solution solution;
+
+    auto s = "A"s;
+    auto numRows = 1;
+
+    auto result = "A"s;
+
+    ASSERT_EQ(solution.convert(s, numRows), result);
 }
 
 TEST(Problem0006, AdditionalCaseSingleRow) {
@@ -115,7 +126,7 @@ TEST(Problem0006, AdditionalCaseSingleRow) {
 
     auto result = "PAYPALISHIRING"s;
 
-    EXPECT_EQ(solution.convert(s, numRows), result);
+    ASSERT_EQ(solution.convert(s, numRows), result);
 }
 
 #endif

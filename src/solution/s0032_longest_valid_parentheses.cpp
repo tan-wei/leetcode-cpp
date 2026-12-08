@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-01 09:45:52
- * Last Modified Date: 2026-10-01 16:56:53
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -59,7 +59,7 @@ TEST(Problem0032, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.longestValidParentheses(s), result);
+    ASSERT_EQ(solution.longestValidParentheses(s), result);
 }
 
 TEST(Problem0032, Example2) {
@@ -70,7 +70,7 @@ TEST(Problem0032, Example2) {
 
     auto result = 4;
 
-    EXPECT_EQ(solution.longestValidParentheses(s), result);
+    ASSERT_EQ(solution.longestValidParentheses(s), result);
 }
 
 TEST(Problem0032, Example3) {
@@ -81,7 +81,7 @@ TEST(Problem0032, Example3) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.longestValidParentheses(s), result);
+    ASSERT_EQ(solution.longestValidParentheses(s), result);
 }
 
 #endif

@@ -2,7 +2,7 @@
  * File              :
  * s0034_find_first_and_last_position_of_element_in_sorted_array.cpp Project :
  * leetcode-cpp Author            : Wei Tan <tanwei.winterreise@gmail.com> Date
- * : 2026-10-03 18:36:19 Last Modified Date: 2026-10-03 20:05:53 Last Modified
+ * : 2026-10-03 18:36:19 Last Modified Date: 2026-12-08 13:02:26 Last Modified
  * By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -74,7 +74,7 @@ TEST(Problem0034, Example1) {
 
     vector<int> result = {3, 4};
 
-    EXPECT_EQ(solution.searchRange(nums, target), result);
+    ASSERT_EQ(solution.searchRange(nums, target), result);
 }
 
 TEST(Problem0034, Example2) {
@@ -85,7 +85,7 @@ TEST(Problem0034, Example2) {
 
     vector<int> result = {-1, -1};
 
-    EXPECT_EQ(solution.searchRange(nums, target), result);
+    ASSERT_EQ(solution.searchRange(nums, target), result);
 }
 
 TEST(Problem0034, Example3) {
@@ -96,7 +96,7 @@ TEST(Problem0034, Example3) {
 
     vector<int> result = {-1, -1};
 
-    EXPECT_EQ(solution.searchRange(nums, target), result);
+    ASSERT_EQ(solution.searchRange(nums, target), result);
 }
 
 #endif

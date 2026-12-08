@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-12-03 20:34:27
- * Last Modified Date: 2026-12-03 20:57:58
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -104,9 +104,6 @@ private:
 #include <algorithm>
 #include <string>
 
-// gtest utility headers
-#include "../util/tree_gtest.h"
-
 vector<string> toStrings(const vector<TreeNode*>& trees) {
     vector<string> out(trees.size());
 
@@ -124,7 +121,7 @@ TEST(Problem0095, Example1) {
     vector<string> result = {"[1,null,2,null,3]", "[1,null,3,2]", "[2,1,3]",
                              "[3,1,null,null,2]", "[3,2,null,1]"};
 
-    EXPECT_THAT(toStrings(solution.generateTrees(n)),
+    ASSERT_THAT(toStrings(solution.generateTrees(n)),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -135,7 +132,7 @@ TEST(Problem0095, Example2) {
 
     vector<string> result = {"[1]"};
 
-    EXPECT_THAT(toStrings(solution.generateTrees(n)),
+    ASSERT_THAT(toStrings(solution.generateTrees(n)),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -146,7 +143,7 @@ TEST(Problem0095, AdditionalCaseTwoNodes) {
 
     vector<string> result = {"[1,null,2]", "[2,1]"};
 
-    EXPECT_THAT(toStrings(solution.generateTrees(n)),
+    ASSERT_THAT(toStrings(solution.generateTrees(n)),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -157,7 +154,7 @@ TEST(Problem0095, AdditionalCaseZeroNodes) {
 
     vector<string> result = {};
 
-    EXPECT_THAT(toStrings(solution.generateTrees(n)),
+    ASSERT_THAT(toStrings(solution.generateTrees(n)),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-05 18:56:51
- * Last Modified Date: 2026-10-06 09:18:34
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -58,6 +58,7 @@
 
 #include <array>
 #include <bitset>
+#include <cstddef>
 #include <vector>
 
 using namespace std;
@@ -123,7 +124,7 @@ TEST(Problem0036, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidSudoku(board), result);
+    ASSERT_EQ(solution.isValidSudoku(board), result);
 }
 
 TEST(Problem0036, Example2) {
@@ -142,7 +143,7 @@ TEST(Problem0036, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidSudoku(board), result);
+    ASSERT_EQ(solution.isValidSudoku(board), result);
 }
 
 TEST(Problem0036, AdditionalCaseDuplicateInColumn) {
@@ -161,7 +162,7 @@ TEST(Problem0036, AdditionalCaseDuplicateInColumn) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidSudoku(board), result);
+    ASSERT_EQ(solution.isValidSudoku(board), result);
 }
 
 TEST(Problem0036, AdditionalCaseEmptyBoard) {
@@ -171,7 +172,7 @@ TEST(Problem0036, AdditionalCaseEmptyBoard) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidSudoku(board), result);
+    ASSERT_EQ(solution.isValidSudoku(board), result);
 }
 
 TEST(Problem0036, AdditionalCaseDuplicateInRow) {
@@ -190,7 +191,7 @@ TEST(Problem0036, AdditionalCaseDuplicateInRow) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidSudoku(board), result);
+    ASSERT_EQ(solution.isValidSudoku(board), result);
 }
 
 #endif

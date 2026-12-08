@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-05 20:15:01
- * Last Modified Date: 2026-11-05 20:38:31
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -75,7 +75,7 @@ TEST(Problem0067, Example1) {
 
     auto result = "100"s;
 
-    EXPECT_EQ(solution.addBinary(a, b), result);
+    ASSERT_EQ(solution.addBinary(a, b), result);
 }
 
 TEST(Problem0067, Example2) {
@@ -86,10 +86,10 @@ TEST(Problem0067, Example2) {
 
     auto result = "10101"s;
 
-    EXPECT_EQ(solution.addBinary(a, b), result);
+    ASSERT_EQ(solution.addBinary(a, b), result);
 }
 
-TEST(Problem0067, AdditionalTestZeroAddition) {
+TEST(Problem0067, AdditionalCaseZeroAddition) {
     Solution solution;
 
     auto a = "0"s;
@@ -97,10 +97,10 @@ TEST(Problem0067, AdditionalTestZeroAddition) {
 
     auto result = "0"s;
 
-    EXPECT_EQ(solution.addBinary(a, b), result);
+    ASSERT_EQ(solution.addBinary(a, b), result);
 }
 
-TEST(Problem0067, AdditionalTestMultipleCarries) {
+TEST(Problem0067, AdditionalCaseMultipleCarries) {
     Solution solution;
 
     auto a = "1111"s;
@@ -108,10 +108,10 @@ TEST(Problem0067, AdditionalTestMultipleCarries) {
 
     auto result = "11110"s;
 
-    EXPECT_EQ(solution.addBinary(a, b), result);
+    ASSERT_EQ(solution.addBinary(a, b), result);
 }
 
-TEST(Problem0067, AdditionalTestDifferentLengths) {
+TEST(Problem0067, AdditionalCaseDifferentLengths) {
     Solution solution;
 
     auto a = "1"s;
@@ -119,10 +119,10 @@ TEST(Problem0067, AdditionalTestDifferentLengths) {
 
     auto result = "1000"s;
 
-    EXPECT_EQ(solution.addBinary(a, b), result);
+    ASSERT_EQ(solution.addBinary(a, b), result);
 }
 
-TEST(Problem0067, AdditionalTestNoCarryOver) {
+TEST(Problem0067, AdditionalCaseNoCarryOver) {
     Solution solution;
 
     auto a = "1010"s;
@@ -130,7 +130,7 @@ TEST(Problem0067, AdditionalTestNoCarryOver) {
 
     auto result = "1111"s;
 
-    EXPECT_EQ(solution.addBinary(a, b), result);
+    ASSERT_EQ(solution.addBinary(a, b), result);
 }
 
 #endif

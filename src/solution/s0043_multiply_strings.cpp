@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-12 19:37:30
- * Last Modified Date: 2026-10-12 22:14:44
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -81,7 +81,7 @@ TEST(Problem0043, Example1) {
 
     auto result = "6"s;
 
-    EXPECT_EQ(solution.multiply(num1, num2), result);
+    ASSERT_EQ(solution.multiply(num1, num2), result);
 }
 
 TEST(Problem0043, Example2) {
@@ -92,7 +92,7 @@ TEST(Problem0043, Example2) {
 
     auto result = "56088"s;
 
-    EXPECT_EQ(solution.multiply(num1, num2), result);
+    ASSERT_EQ(solution.multiply(num1, num2), result);
 }
 
 #endif

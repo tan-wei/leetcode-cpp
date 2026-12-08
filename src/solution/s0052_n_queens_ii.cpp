@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-21 19:03:58
- * Last Modified Date: 2026-10-21 19:09:21
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -55,7 +55,7 @@ TEST(Problem0052, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.totalNQueens(n), result);
+    ASSERT_EQ(solution.totalNQueens(n), result);
 }
 
 TEST(Problem0052, Example2) {
@@ -66,7 +66,7 @@ TEST(Problem0052, Example2) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.totalNQueens(n), result);
+    ASSERT_EQ(solution.totalNQueens(n), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-21 07:31:13
- * Last Modified Date: 2026-09-21 17:04:59
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -78,7 +78,7 @@ TEST(Problem0022, Example1) {
 
     vector<string> result = {"((()))", "(()())", "(())()", "()(())", "()()()"};
 
-    EXPECT_THAT(solution.generateParenthesis(n),
+    ASSERT_THAT(solution.generateParenthesis(n),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -89,7 +89,7 @@ TEST(Problem0022, Example2) {
 
     vector<string> result = {"()"};
 
-    EXPECT_THAT(solution.generateParenthesis(n),
+    ASSERT_THAT(solution.generateParenthesis(n),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -100,7 +100,7 @@ TEST(Problem0022, AdditionalCaseTwoPairs) {
 
     vector<string> result = {"(())", "()()"};
 
-    EXPECT_THAT(solution.generateParenthesis(n),
+    ASSERT_THAT(solution.generateParenthesis(n),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

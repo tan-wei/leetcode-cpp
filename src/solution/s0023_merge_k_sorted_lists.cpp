@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-22 19:09:56
- * Last Modified Date: 2026-09-22 19:56:21
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -45,7 +45,6 @@
 // problem: https://leetcode.com/problems/merge-k-sorted-lists/
 // discuss: https://leetcode.com/problems/merge-k-sorted-lists/discuss/
 
-#include <list>
 #include <queue>
 #include <vector>
 
@@ -135,7 +134,7 @@ TEST(Problem0023, Example1) {
 
     auto result = util::to_linked_list("[1,1,2,3,4,4,5,6]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 TEST(Problem0023, Example2) {
@@ -145,7 +144,7 @@ TEST(Problem0023, Example2) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 TEST(Problem0023, Example3) {
@@ -155,7 +154,7 @@ TEST(Problem0023, Example3) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 TEST(Problem0023, AdditionalCaseMixedWithEmptyLists) {
@@ -170,7 +169,7 @@ TEST(Problem0023, AdditionalCaseMixedWithEmptyLists) {
 
     auto result = util::to_linked_list("[1,2,3,4]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 TEST(Problem0023, AdditionalCaseUnequalLengths) {
@@ -184,7 +183,7 @@ TEST(Problem0023, AdditionalCaseUnequalLengths) {
 
     auto result = util::to_linked_list("[0,1,2,3,4,5,7,8]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 TEST(Problem0023, AdditionalCaseWithNegativesAndDuplicates) {
@@ -198,7 +197,7 @@ TEST(Problem0023, AdditionalCaseWithNegativesAndDuplicates) {
 
     auto result = util::to_linked_list("[-2,-2,-1,-1,0,1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 TEST(Problem0023, AdditionalCaseSingleList) {
@@ -210,7 +209,7 @@ TEST(Problem0023, AdditionalCaseSingleList) {
 
     auto result = util::to_linked_list("[1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeKLists(lists), result);
 }
 
 #endif

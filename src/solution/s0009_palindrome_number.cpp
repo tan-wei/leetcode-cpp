@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-08 20:20:28
- * Last Modified Date: 2026-09-09 19:03:08
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -77,7 +77,7 @@ TEST(Problem0009, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isPalindrome(x), result);
+    ASSERT_EQ(solution.isPalindrome(x), result);
 }
 
 TEST(Problem0009, Example2) {
@@ -87,7 +87,7 @@ TEST(Problem0009, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isPalindrome(x), result);
+    ASSERT_EQ(solution.isPalindrome(x), result);
 }
 
 TEST(Problem0009, Example3) {
@@ -97,7 +97,7 @@ TEST(Problem0009, Example3) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isPalindrome(x), result);
+    ASSERT_EQ(solution.isPalindrome(x), result);
 }
 
 TEST(Problem0009, RuntimeErrorOverFlowCase1) {
@@ -107,7 +107,7 @@ TEST(Problem0009, RuntimeErrorOverFlowCase1) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isPalindrome(x), result);
+    ASSERT_EQ(solution.isPalindrome(x), result);
 }
 
 #endif

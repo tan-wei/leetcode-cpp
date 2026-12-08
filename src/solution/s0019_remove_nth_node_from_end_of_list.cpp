@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-18 20:17:17
- * Last Modified Date: 2026-09-22 09:30:30
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -36,8 +36,6 @@
 // problem: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 // discuss:
 // https://leetcode.com/problems/remove-nth-node-from-end-of-list/discuss/
-
-#include <list>
 
 // Utility headers
 #include "../util/linked_list.h"
@@ -100,7 +98,7 @@ TEST(Problem0019, Example1) {
 
     auto result = util::to_linked_list("[1,2,3,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.removeNthFromEnd(head, n), result);
+    ASSERT_EQ_LINKED_LIST(solution.removeNthFromEnd(head, n), result);
 }
 
 TEST(Problem0019, Example2) {
@@ -111,7 +109,7 @@ TEST(Problem0019, Example2) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.removeNthFromEnd(head, n), result);
+    ASSERT_EQ_LINKED_LIST(solution.removeNthFromEnd(head, n), result);
 }
 
 TEST(Problem0019, Example3) {
@@ -122,7 +120,7 @@ TEST(Problem0019, Example3) {
 
     auto result = util::to_linked_list("[1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.removeNthFromEnd(head, n), result);
+    ASSERT_EQ_LINKED_LIST(solution.removeNthFromEnd(head, n), result);
 }
 
 #endif

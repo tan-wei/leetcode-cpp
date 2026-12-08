@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-28 11:55:37
- * Last Modified Date: 2026-11-28 21:58:39
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -82,9 +82,8 @@ TEST(Problem0090, Example1) {
 
     vector<vector<int>> result = {{}, {1}, {1, 2}, {1, 2, 2}, {2}, {2, 2}};
 
-    EXPECT_THAT(solution.subsetsWithDup(nums),
-                ::testing::UnorderedElementsAreArray(vector<vector<int>>(
-                    result.begin(), result.begin() + result.size())));
+    ASSERT_THAT(solution.subsetsWithDup(nums),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 TEST(Problem0090, Example2) {
@@ -94,23 +93,27 @@ TEST(Problem0090, Example2) {
 
     vector<vector<int>> result = {{}, {0}};
 
-    EXPECT_THAT(solution.subsetsWithDup(nums),
-                ::testing::UnorderedElementsAreArray(vector<vector<int>>(
-                    result.begin(), result.begin() + result.size())));
+    ASSERT_THAT(solution.subsetsWithDup(nums),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 TEST(Problem0090, AdditionalCaseAllSame) {
     Solution solution;
+
     vector<int> nums = {3, 3, 3};
-    vector<vector<int>> expect = {{}, {3}, {3, 3}, {3, 3, 3}};
-    EXPECT_THAT(solution.subsetsWithDup(nums),
-                ::testing::UnorderedElementsAreArray(expect));
+
+    vector<vector<int>> result = {{}, {3}, {3, 3}, {3, 3, 3}};
+
+    ASSERT_THAT(solution.subsetsWithDup(nums),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 TEST(Problem0090, AdditionalCaseMultipleDupGroup) {
     Solution solution;
+
     vector<int> nums = {2, 1, 2, 1, 3};
-    vector<vector<int>> expect = {
+
+    vector<vector<int>> result = {
         {},
         {1},
         {1, 1},
@@ -129,26 +132,33 @@ TEST(Problem0090, AdditionalCaseMultipleDupGroup) {
         {2, 3},
         {2, 2, 3},
         {3}};
-    EXPECT_THAT(solution.subsetsWithDup(nums),
-                ::testing::UnorderedElementsAreArray(expect));
+
+    ASSERT_THAT(solution.subsetsWithDup(nums),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 TEST(Problem0090, AdditionalCaseNegativeNumber) {
     Solution solution;
+
     vector<int> nums = {-1, -1, 2};
-    vector<vector<int>> expect = {
+
+    vector<vector<int>> result = {
         {}, {-1}, {-1, -1}, {-1, 2}, {-1, -1, 2}, {2}};
-    EXPECT_THAT(solution.subsetsWithDup(nums),
-                ::testing::UnorderedElementsAreArray(expect));
+
+    ASSERT_THAT(solution.subsetsWithDup(nums),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 TEST(Problem0090, AdditionalCaseNoDuplicate) {
     Solution solution;
+
     vector<int> nums = {1, 2, 3};
-    vector<vector<int>> expect = {
+
+    vector<vector<int>> result = {
         {}, {1}, {2}, {1, 2}, {3}, {1, 3}, {2, 3}, {1, 2, 3}};
-    EXPECT_THAT(solution.subsetsWithDup(nums),
-                ::testing::UnorderedElementsAreArray(expect));
+
+    ASSERT_THAT(solution.subsetsWithDup(nums),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 #endif

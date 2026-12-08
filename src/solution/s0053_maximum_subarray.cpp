@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-22 19:02:34
- * Last Modified Date: 2026-10-22 20:22:31
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -79,7 +79,7 @@ TEST(Problem0053, Example1) {
 
     auto result = 6;
 
-    EXPECT_EQ(solution.maxSubArray(nums), result);
+    ASSERT_EQ(solution.maxSubArray(nums), result);
 }
 
 TEST(Problem0053, Example2) {
@@ -89,7 +89,7 @@ TEST(Problem0053, Example2) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.maxSubArray(nums), result);
+    ASSERT_EQ(solution.maxSubArray(nums), result);
 }
 
 TEST(Problem0053, Example3) {
@@ -99,7 +99,7 @@ TEST(Problem0053, Example3) {
 
     auto result = 23;
 
-    EXPECT_EQ(solution.maxSubArray(nums), result);
+    ASSERT_EQ(solution.maxSubArray(nums), result);
 }
 
 #endif

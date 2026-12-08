@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-30 18:48:55
- * Last Modified Date: 2026-09-30 22:29:32
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -96,7 +96,7 @@ TEST(Problem0031, Example1) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0031, Example2) {
@@ -108,7 +108,7 @@ TEST(Problem0031, Example2) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0031, Example3) {
@@ -120,7 +120,7 @@ TEST(Problem0031, Example3) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0031, AdditionalCaseSingleElement) {
@@ -132,7 +132,7 @@ TEST(Problem0031, AdditionalCaseSingleElement) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0031, AdditionalCaseDuplicateElements) {
@@ -144,7 +144,7 @@ TEST(Problem0031, AdditionalCaseDuplicateElements) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0031, AdditionalCaseComplexPermutation) {
@@ -156,7 +156,7 @@ TEST(Problem0031, AdditionalCaseComplexPermutation) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0031, AdditionalCaseAllSameElements) {
@@ -168,7 +168,7 @@ TEST(Problem0031, AdditionalCaseAllSameElements) {
 
     solution.nextPermutation(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 #endif

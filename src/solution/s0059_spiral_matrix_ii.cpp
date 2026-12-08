@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-28 20:13:56
- * Last Modified Date: 2026-10-28 20:48:43
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -105,7 +105,7 @@ TEST(Problem0059, Example1) {
 
     vector<vector<int>> result = {{1, 2, 3}, {8, 9, 4}, {7, 6, 5}};
 
-    EXPECT_EQ(solution.generateMatrix(n), result);
+    ASSERT_EQ(solution.generateMatrix(n), result);
 }
 
 TEST(Problem0059, Example2) {
@@ -115,7 +115,7 @@ TEST(Problem0059, Example2) {
 
     vector<vector<int>> result = {{1}};
 
-    EXPECT_EQ(solution.generateMatrix(n), result);
+    ASSERT_EQ(solution.generateMatrix(n), result);
 }
 
 TEST(Problem0059, AdditionalCaseSizeTwo) {
@@ -125,7 +125,7 @@ TEST(Problem0059, AdditionalCaseSizeTwo) {
 
     vector<vector<int>> result = {{1, 2}, {4, 3}};
 
-    EXPECT_EQ(solution.generateMatrix(n), result);
+    ASSERT_EQ(solution.generateMatrix(n), result);
 }
 
 TEST(Problem0059, AdditionalCaseSizeFour) {
@@ -136,7 +136,7 @@ TEST(Problem0059, AdditionalCaseSizeFour) {
     vector<vector<int>> result = {
         {1, 2, 3, 4}, {12, 13, 14, 5}, {11, 16, 15, 6}, {10, 9, 8, 7}};
 
-    EXPECT_EQ(solution.generateMatrix(n), result);
+    ASSERT_EQ(solution.generateMatrix(n), result);
 }
 
 TEST(Problem0059, AdditionalCaseSizeFive) {
@@ -151,7 +151,7 @@ TEST(Problem0059, AdditionalCaseSizeFive) {
         {14, 23, 22, 21, 8},
         {13, 12, 11, 10, 9}};
 
-    EXPECT_EQ(solution.generateMatrix(n), result);
+    ASSERT_EQ(solution.generateMatrix(n), result);
 }
 
 #endif

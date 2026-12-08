@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-03 20:58:23
- * Last Modified Date: 2026-09-03 21:20:23
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -61,9 +61,9 @@ TEST(Problem0004, Example1) {
     vector<int> nums1 = {1, 3};
     vector<int> nums2 = {2};
 
-    auto result = 2.00000f;
+    auto result = 2.00000;
 
-    EXPECT_FLOAT_EQ(solution.findMedianSortedArrays(nums1, nums2), result);
+    ASSERT_DOUBLE_EQ(solution.findMedianSortedArrays(nums1, nums2), result);
 }
 
 TEST(Problem0004, Example2) {
@@ -73,8 +73,9 @@ TEST(Problem0004, Example2) {
     vector<int> nums1 = {1, 2};
     vector<int> nums2 = {3, 4};
 
-    auto result = 2.50000f;
+    auto result = 2.50000;
 
-    EXPECT_FLOAT_EQ(solution.findMedianSortedArrays(nums1, nums2), result);
+    ASSERT_DOUBLE_EQ(solution.findMedianSortedArrays(nums1, nums2), result);
 }
+
 #endif

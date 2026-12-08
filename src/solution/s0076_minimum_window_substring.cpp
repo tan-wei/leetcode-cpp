@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-14 12:10:55
- * Last Modified Date: 2026-11-14 18:19:19
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -101,7 +101,7 @@ TEST(Problem0076, Example1) {
 
     auto result = "BANC"s;
 
-    EXPECT_EQ(solution.minWindow(s, t), result);
+    ASSERT_EQ(solution.minWindow(s, t), result);
 }
 
 TEST(Problem0076, Example2) {
@@ -112,7 +112,7 @@ TEST(Problem0076, Example2) {
 
     auto result = "a"s;
 
-    EXPECT_EQ(solution.minWindow(s, t), result);
+    ASSERT_EQ(solution.minWindow(s, t), result);
 }
 
 TEST(Problem0076, Example3) {
@@ -123,7 +123,7 @@ TEST(Problem0076, Example3) {
 
     auto result = ""s;
 
-    EXPECT_EQ(solution.minWindow(s, t), result);
+    ASSERT_EQ(solution.minWindow(s, t), result);
 }
 
 #endif

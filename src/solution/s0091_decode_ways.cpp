@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-29 08:50:42
- * Last Modified Date: 2026-11-29 21:55:28
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -106,7 +106,7 @@ TEST(Problem0091, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, Example2) {
@@ -116,7 +116,7 @@ TEST(Problem0091, Example2) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, Example3) {
@@ -126,7 +126,7 @@ TEST(Problem0091, Example3) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseSingleNonZeroDigit) {
@@ -136,7 +136,7 @@ TEST(Problem0091, AdditionalCaseSingleNonZeroDigit) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseSingleZero) {
@@ -146,7 +146,7 @@ TEST(Problem0091, AdditionalCaseSingleZero) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseValidTen) {
@@ -156,7 +156,7 @@ TEST(Problem0091, AdditionalCaseValidTen) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseValidTwenty) {
@@ -166,7 +166,7 @@ TEST(Problem0091, AdditionalCaseValidTwenty) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseInvalidThirty) {
@@ -176,7 +176,7 @@ TEST(Problem0091, AdditionalCaseInvalidThirty) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseBoundaryTwentySix) {
@@ -186,7 +186,7 @@ TEST(Problem0091, AdditionalCaseBoundaryTwentySix) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseLargerThanTwentySix) {
@@ -196,7 +196,7 @@ TEST(Problem0091, AdditionalCaseLargerThanTwentySix) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseMiddleDoubleZero) {
@@ -206,17 +206,17 @@ TEST(Problem0091, AdditionalCaseMiddleDoubleZero) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
-TEST(Problem0091, AdditionalCaseCase11106) {
+TEST(Problem0091, AdditionalCaseMultipleValidSplits) {
     Solution solution;
 
     auto s = "11106"s;
 
     auto result = 2;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseAllOne) {
@@ -226,7 +226,7 @@ TEST(Problem0091, AdditionalCaseAllOne) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseZeroAfterValidSegment) {
@@ -236,7 +236,7 @@ TEST(Problem0091, AdditionalCaseZeroAfterValidSegment) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseDoubleZero) {
@@ -246,7 +246,7 @@ TEST(Problem0091, AdditionalCaseDoubleZero) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 TEST(Problem0091, AdditionalCaseLongValid1212) {
@@ -256,7 +256,7 @@ TEST(Problem0091, AdditionalCaseLongValid1212) {
 
     auto result = 5;
 
-    EXPECT_EQ(solution.numDecodings(s), result);
+    ASSERT_EQ(solution.numDecodings(s), result);
 }
 
 #endif

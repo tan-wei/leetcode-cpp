@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-19 08:55:25
- * Last Modified Date: 2026-10-19 09:26:45
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -79,7 +79,7 @@ TEST(Problem0050, Example1) {
 
     auto result = 1024.00000;
 
-    EXPECT_DOUBLE_EQ(solution.myPow(x, n), result);
+    ASSERT_DOUBLE_EQ(solution.myPow(x, n), result);
 }
 
 TEST(Problem0050, Example2) {
@@ -90,7 +90,7 @@ TEST(Problem0050, Example2) {
 
     auto result = 9.26100;
 
-    EXPECT_DOUBLE_EQ(solution.myPow(x, n), result);
+    ASSERT_DOUBLE_EQ(solution.myPow(x, n), result);
 }
 
 TEST(Problem0050, Example3) {
@@ -101,7 +101,7 @@ TEST(Problem0050, Example3) {
 
     auto result = 0.25000;
 
-    EXPECT_DOUBLE_EQ(solution.myPow(x, n), result);
+    ASSERT_DOUBLE_EQ(solution.myPow(x, n), result);
 }
 
 #endif

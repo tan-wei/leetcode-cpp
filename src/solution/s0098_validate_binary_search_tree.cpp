@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-12-06 17:51:49
- * Last Modified Date: 2026-12-06 18:28:49
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -99,9 +99,6 @@ public:
 #if defined(ENABLE_GTEST)
 #include <gtest/gtest.h>
 
-// gtest utility headers
-#include "../util/tree_gtest.h"
-
 TEST(Problem0098, Example1) {
     Solution solution;
 
@@ -109,7 +106,7 @@ TEST(Problem0098, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, Example2) {
@@ -119,7 +116,7 @@ TEST(Problem0098, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseSingleNode) {
@@ -129,7 +126,7 @@ TEST(Problem0098, AdditionalCaseSingleNode) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseLeftViolation) {
@@ -139,7 +136,7 @@ TEST(Problem0098, AdditionalCaseLeftViolation) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseRightViolation) {
@@ -149,7 +146,7 @@ TEST(Problem0098, AdditionalCaseRightViolation) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseDuplicateValue) {
@@ -159,7 +156,7 @@ TEST(Problem0098, AdditionalCaseDuplicateValue) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseDeepValidBST) {
@@ -169,7 +166,7 @@ TEST(Problem0098, AdditionalCaseDeepValidBST) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseCrossViolation) {
@@ -179,7 +176,7 @@ TEST(Problem0098, AdditionalCaseCrossViolation) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseIntMinBoundary) {
@@ -189,7 +186,7 @@ TEST(Problem0098, AdditionalCaseIntMinBoundary) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseIntMaxBoundary) {
@@ -199,7 +196,7 @@ TEST(Problem0098, AdditionalCaseIntMaxBoundary) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseInOrderNotStrictlyIncrease) {
@@ -209,7 +206,7 @@ TEST(Problem0098, AdditionalCaseInOrderNotStrictlyIncrease) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseInOrderEqualTriggerReturnFalse) {
@@ -219,7 +216,7 @@ TEST(Problem0098, AdditionalCaseInOrderEqualTriggerReturnFalse) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseInOrderDecreasing) {
@@ -229,7 +226,7 @@ TEST(Problem0098, AdditionalCaseInOrderDecreasing) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 TEST(Problem0098, AdditionalCaseCrossLevelViolation) {
@@ -239,7 +236,7 @@ TEST(Problem0098, AdditionalCaseCrossLevelViolation) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValidBST(root), result);
+    ASSERT_EQ(solution.isValidBST(root), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-04 21:25:47
- * Last Modified Date: 2026-11-04 21:32:33
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -85,7 +85,7 @@ TEST(Problem0066, Example1) {
 
     vector<int> result = {1, 2, 4};
 
-    EXPECT_EQ(solution.plusOne(digits), result);
+    ASSERT_EQ(solution.plusOne(digits), result);
 }
 
 TEST(Problem0066, Example2) {
@@ -95,7 +95,7 @@ TEST(Problem0066, Example2) {
 
     vector<int> result = {4, 3, 2, 2};
 
-    EXPECT_EQ(solution.plusOne(digits), result);
+    ASSERT_EQ(solution.plusOne(digits), result);
 }
 
 TEST(Problem0066, Example3) {
@@ -105,7 +105,7 @@ TEST(Problem0066, Example3) {
 
     vector<int> result = {1, 0};
 
-    EXPECT_EQ(solution.plusOne(digits), result);
+    ASSERT_EQ(solution.plusOne(digits), result);
 }
 
 #endif

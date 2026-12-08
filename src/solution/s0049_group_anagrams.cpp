@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-18 09:18:40
- * Last Modified Date: 2026-10-26 13:11:51
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -84,7 +84,7 @@ TEST(Problem0049, Example1) {
     vector<vector<string>> result = {
         {"bat"}, {"nat", "tan"}, {"ate", "eat", "tea"}};
 
-    EXPECT_THAT(
+    ASSERT_THAT(
         solution.groupAnagrams(strs),
         ::testing::UnorderedPointwise(
             ::testing::Truly([](const auto& groups) {
@@ -101,7 +101,7 @@ TEST(Problem0049, Example2) {
 
     vector<vector<string>> result = {{""}};
 
-    EXPECT_THAT(
+    ASSERT_THAT(
         solution.groupAnagrams(strs),
         ::testing::UnorderedPointwise(
             ::testing::Truly([](const auto& groups) {
@@ -118,7 +118,7 @@ TEST(Problem0049, Example3) {
 
     vector<vector<string>> result = {{"a"}};
 
-    EXPECT_THAT(
+    ASSERT_THAT(
         solution.groupAnagrams(strs),
         ::testing::UnorderedPointwise(
             ::testing::Truly([](const auto& groups) {

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-26 19:09:04
- * Last Modified Date: 2026-11-26 20:10:30
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -109,7 +109,7 @@ TEST(Problem0088, Example1) {
 
     solution.merge(nums1, m, nums2, n);
 
-    EXPECT_EQ(nums1, result);
+    ASSERT_EQ(nums1, result);
 }
 
 TEST(Problem0088, Example2) {
@@ -124,7 +124,7 @@ TEST(Problem0088, Example2) {
 
     solution.merge(nums1, m, nums2, n);
 
-    EXPECT_EQ(nums1, result);
+    ASSERT_EQ(nums1, result);
 }
 
 TEST(Problem0088, Example3) {
@@ -139,7 +139,7 @@ TEST(Problem0088, Example3) {
 
     solution.merge(nums1, m, nums2, n);
 
-    EXPECT_EQ(nums1, result);
+    ASSERT_EQ(nums1, result);
 }
 
 #endif

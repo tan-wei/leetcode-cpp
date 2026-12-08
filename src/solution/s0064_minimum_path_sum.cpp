@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-02 19:28:29
- * Last Modified Date: 2026-11-02 21:50:07
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -34,6 +34,7 @@
 // problem: https://leetcode.com/problems/minimum-path-sum/
 // discuss: https://leetcode.com/problems/minimum-path-sum/discuss/
 
+#include <algorithm>
 #include <vector>
 
 using namespace std;
@@ -78,7 +79,7 @@ TEST(Problem0064, Example1) {
 
     auto result = 7;
 
-    EXPECT_EQ(solution.minPathSum(grid), result);
+    ASSERT_EQ(solution.minPathSum(grid), result);
 }
 
 TEST(Problem0064, Example2) {
@@ -88,7 +89,7 @@ TEST(Problem0064, Example2) {
 
     auto result = 12;
 
-    EXPECT_EQ(solution.minPathSum(grid), result);
+    ASSERT_EQ(solution.minPathSum(grid), result);
 }
 
 #endif

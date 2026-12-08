@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-25 19:16:56
- * Last Modified Date: 2026-11-25 19:53:29
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -78,7 +78,7 @@ TEST(Problem0087, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isScramble(s1, s2), result);
+    ASSERT_EQ(solution.isScramble(s1, s2), result);
 }
 
 TEST(Problem0087, Example2) {
@@ -90,7 +90,7 @@ TEST(Problem0087, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isScramble(s1, s2), result);
+    ASSERT_EQ(solution.isScramble(s1, s2), result);
 }
 
 TEST(Problem0087, Example3) {
@@ -102,7 +102,7 @@ TEST(Problem0087, Example3) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isScramble(s1, s2), result);
+    ASSERT_EQ(solution.isScramble(s1, s2), result);
 }
 
 #endif

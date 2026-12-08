@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-09 20:57:38
- * Last Modified Date: 2026-10-09 22:59:57
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -95,7 +95,7 @@ TEST(Problem0040, Example1) {
 
     vector<vector<int>> result = {{1, 1, 6}, {1, 2, 5}, {1, 7}, {2, 6}};
 
-    EXPECT_EQ(solution.combinationSum2(candidates, target), result);
+    ASSERT_EQ(solution.combinationSum2(candidates, target), result);
 }
 
 TEST(Problem0040, Example2) {
@@ -106,7 +106,7 @@ TEST(Problem0040, Example2) {
 
     vector<vector<int>> result = {{1, 2, 2}, {5}};
 
-    EXPECT_EQ(solution.combinationSum2(candidates, target), result);
+    ASSERT_EQ(solution.combinationSum2(candidates, target), result);
 }
 
 #endif

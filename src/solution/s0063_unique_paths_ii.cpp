@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-01 09:25:54
- * Last Modified Date: 2026-11-01 17:43:06
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -88,7 +88,7 @@ TEST(Problem0063, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.uniquePathsWithObstacles(obstacleGrid), result);
+    ASSERT_EQ(solution.uniquePathsWithObstacles(obstacleGrid), result);
 }
 
 TEST(Problem0063, Example2) {
@@ -98,7 +98,7 @@ TEST(Problem0063, Example2) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.uniquePathsWithObstacles(obstacleGrid), result);
+    ASSERT_EQ(solution.uniquePathsWithObstacles(obstacleGrid), result);
 }
 
 #endif

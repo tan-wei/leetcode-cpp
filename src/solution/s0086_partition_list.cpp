@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-24 19:08:17
- * Last Modified Date: 2026-11-24 21:55:18
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -31,8 +31,6 @@
 
 // problem: https://leetcode.com/problems/partition-list/
 // discuss: https://leetcode.com/problems/partition-list/discuss/
-
-#include <list>
 
 // Utility headers
 #include "../util/linked_list.h"
@@ -106,7 +104,7 @@ TEST(Problem0086, Example1) {
     auto result = util::to_linked_list("[1,2,2,4,3,5]");
     ;
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 TEST(Problem0086, Example2) {
@@ -117,7 +115,7 @@ TEST(Problem0086, Example2) {
 
     auto result = util::to_linked_list("[1,2]");
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 TEST(Problem0086, AdditionalCaseEmptyList) {
@@ -128,7 +126,7 @@ TEST(Problem0086, AdditionalCaseEmptyList) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 TEST(Problem0086, AdditionalCaseAllLessThanX) {
@@ -139,7 +137,7 @@ TEST(Problem0086, AdditionalCaseAllLessThanX) {
 
     auto result = util::to_linked_list("[1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 TEST(Problem0086, AdditionalCaseAllGreaterOrEqualToX) {
@@ -150,7 +148,7 @@ TEST(Problem0086, AdditionalCaseAllGreaterOrEqualToX) {
 
     auto result = util::to_linked_list("[3,4,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 TEST(Problem0086, AdditionalCaseSingleNode) {
@@ -161,7 +159,7 @@ TEST(Problem0086, AdditionalCaseSingleNode) {
 
     auto result = util::to_linked_list("[1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 TEST(Problem0086, AdditionalCaseEqualToXPreservesOrder) {
@@ -172,7 +170,7 @@ TEST(Problem0086, AdditionalCaseEqualToXPreservesOrder) {
 
     auto result = util::to_linked_list("[1,2,3,3,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.partition(head, x), result);
+    ASSERT_EQ_LINKED_LIST(solution.partition(head, x), result);
 }
 
 #endif

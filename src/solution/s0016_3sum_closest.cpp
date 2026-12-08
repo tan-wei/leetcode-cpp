@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-15 18:49:15
- * Last Modified Date: 2026-10-11 13:36:49
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -36,6 +36,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <limits>
 #include <numeric>
 #include <vector>
@@ -148,7 +149,7 @@ TEST(Problem0016, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, Example2) {
@@ -159,7 +160,7 @@ TEST(Problem0016, Example2) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseExactlyThreeElements) {
@@ -170,7 +171,7 @@ TEST(Problem0016, AdditionalCaseExactlyThreeElements) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseExactMatchTarget) {
@@ -181,7 +182,7 @@ TEST(Problem0016, AdditionalCaseExactMatchTarget) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseFirstTripleMatchesTarget) {
@@ -192,7 +193,7 @@ TEST(Problem0016, AdditionalCaseFirstTripleMatchesTarget) {
 
     auto result = target;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseInitialTripleMatchesTarget) {
@@ -203,7 +204,7 @@ TEST(Problem0016, AdditionalCaseInitialTripleMatchesTarget) {
 
     auto result = target;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseCloserCandidateAboveTarget) {
@@ -214,7 +215,7 @@ TEST(Problem0016, AdditionalCaseCloserCandidateAboveTarget) {
 
     auto result = 95;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseHeavyDuplicates) {
@@ -225,7 +226,7 @@ TEST(Problem0016, AdditionalCaseHeavyDuplicates) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, AdditionalCaseBoundaryValuesConstraints) {
@@ -236,7 +237,7 @@ TEST(Problem0016, AdditionalCaseBoundaryValuesConstraints) {
 
     auto result = 1'000;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, TimeLimitExceededCaseLargeSortedAscending) {
@@ -244,14 +245,14 @@ TEST(Problem0016, TimeLimitExceededCaseLargeSortedAscending) {
 
     vector<int> nums;
     nums.reserve(500);
-    for (int i = 1; i <= 500; ++i) {
+    for (auto i = 1; i <= 500; ++i) {
         nums.push_back(i);
     }
     auto target = 1'490;
 
     auto result = 1'490;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 TEST(Problem0016, TimeLimitExceededCaseLargeAllDuplicates) {
@@ -262,7 +263,7 @@ TEST(Problem0016, TimeLimitExceededCaseLargeAllDuplicates) {
 
     auto result = 6;
 
-    EXPECT_EQ(solution.threeSumClosest(nums, target), result);
+    ASSERT_EQ(solution.threeSumClosest(nums, target), result);
 }
 
 #endif

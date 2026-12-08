@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-30 19:50:50
- * Last Modified Date: 2026-11-30 21:38:18
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -32,8 +32,6 @@
 
 // problem: https://leetcode.com/problems/reverse-linked-list-ii/
 // discuss: https://leetcode.com/problems/reverse-linked-list-ii/discuss/
-
-#include <list>
 
 // Utility headers
 #include "../util/linked_list.h"
@@ -119,7 +117,7 @@ TEST(Problem0092, Example1) {
 
     auto result = util::to_linked_list("[1,4,3,2,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 TEST(Problem0092, Example2) {
@@ -131,7 +129,7 @@ TEST(Problem0092, Example2) {
 
     auto result = util::to_linked_list("[5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 TEST(Problem0092, AdditionalCaseReverseEntireList) {
@@ -143,7 +141,7 @@ TEST(Problem0092, AdditionalCaseReverseEntireList) {
 
     auto result = util::to_linked_list("[4,3,2,1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 TEST(Problem0092, AdditionalCaseReverseAdjacentFromHead) {
@@ -155,7 +153,7 @@ TEST(Problem0092, AdditionalCaseReverseAdjacentFromHead) {
 
     auto result = util::to_linked_list("[2,1,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 TEST(Problem0092, AdditionalCaseReverseAdjacentInMiddle) {
@@ -167,7 +165,7 @@ TEST(Problem0092, AdditionalCaseReverseAdjacentInMiddle) {
 
     auto result = util::to_linked_list("[1,3,2,4]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 TEST(Problem0092, AdditionalCaseEqualLeftRightGreaterThanOne) {
@@ -179,7 +177,7 @@ TEST(Problem0092, AdditionalCaseEqualLeftRightGreaterThanOne) {
 
     auto result = util::to_linked_list("[1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 TEST(Problem0092, AdditionalCaseReverseFromThirdToFifth) {
@@ -191,7 +189,7 @@ TEST(Problem0092, AdditionalCaseReverseFromThirdToFifth) {
 
     auto result = util::to_linked_list("[1,2,5,4,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseBetween(head, left, right), result);
 }
 
 #endif

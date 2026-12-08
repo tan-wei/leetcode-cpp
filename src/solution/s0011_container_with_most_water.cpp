@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-10 23:42:49
- * Last Modified Date: 2026-09-10 23:48:40
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -79,7 +79,7 @@ TEST(Problem0011, Example1) {
 
     auto result = 49;
 
-    EXPECT_EQ(solution.maxArea(height), result);
+    ASSERT_EQ(solution.maxArea(height), result);
 }
 
 TEST(Problem0011, Example2) {
@@ -89,7 +89,7 @@ TEST(Problem0011, Example2) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.maxArea(height), result);
+    ASSERT_EQ(solution.maxArea(height), result);
 }
 
 #endif

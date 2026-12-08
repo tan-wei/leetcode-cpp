@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-15 20:49:52
- * Last Modified Date: 2026-10-15 22:19:59
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -78,7 +78,7 @@ TEST(Problem0046, Example1) {
     vector<vector<int>> result = {
         {1, 2, 3}, {1, 3, 2}, {2, 1, 3}, {2, 3, 1}, {3, 1, 2}, {3, 2, 1}};
 
-    EXPECT_THAT(solution.permute(nums),
+    ASSERT_THAT(solution.permute(nums),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -89,7 +89,7 @@ TEST(Problem0046, Example2) {
 
     vector<vector<int>> result = {{0, 1}, {1, 0}};
 
-    EXPECT_THAT(solution.permute(nums),
+    ASSERT_THAT(solution.permute(nums),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -100,7 +100,7 @@ TEST(Problem0046, Example3) {
 
     vector<vector<int>> result = {{1}};
 
-    EXPECT_THAT(solution.permute(nums),
+    ASSERT_THAT(solution.permute(nums),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

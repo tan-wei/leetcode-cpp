@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-20 08:21:38
- * Last Modified Date: 2026-09-29 16:21:10
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -34,8 +34,6 @@
 
 // problem: https://leetcode.com/problems/merge-two-sorted-lists/
 // discuss: https://leetcode.com/problems/merge-two-sorted-lists/discuss/
-
-#include <list>
 
 // Utility headers
 #include "../util/linked_list.h"
@@ -120,7 +118,7 @@ TEST(Problem0021, Example1) {
 
     auto result = util::to_linked_list("[1,1,2,3,4,4]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
 }
 
 TEST(Problem0021, Example2) {
@@ -131,7 +129,7 @@ TEST(Problem0021, Example2) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
 }
 
 TEST(Problem0021, Example3) {
@@ -142,10 +140,10 @@ TEST(Problem0021, Example3) {
 
     auto result = util::to_linked_list("[0]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
 }
 
-TEST(Problem0021, AddtionalCaseEmptyOne) {
+TEST(Problem0021, AdditionalCaseEmptySecondList) {
     Solution solution;
 
     auto list1 = util::to_linked_list("[0]");
@@ -153,7 +151,7 @@ TEST(Problem0021, AddtionalCaseEmptyOne) {
 
     auto result = util::to_linked_list("[0]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
 }
 
 TEST(Problem0021, AdditionalCaseSecondListHasRemainingNodes) {
@@ -164,7 +162,7 @@ TEST(Problem0021, AdditionalCaseSecondListHasRemainingNodes) {
 
     auto result = util::to_linked_list("[1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
+    ASSERT_EQ_LINKED_LIST(solution.mergeTwoLists(list1, list2), result);
 }
 
 #endif

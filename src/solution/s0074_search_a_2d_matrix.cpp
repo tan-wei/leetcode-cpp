@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-12 20:59:40
- * Last Modified Date: 2026-11-12 21:16:34
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -80,7 +80,7 @@ TEST(Problem0074, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.searchMatrix(matrix, target), result);
+    ASSERT_EQ(solution.searchMatrix(matrix, target), result);
 }
 
 TEST(Problem0074, Example2) {
@@ -92,7 +92,7 @@ TEST(Problem0074, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.searchMatrix(matrix, target), result);
+    ASSERT_EQ(solution.searchMatrix(matrix, target), result);
 }
 
 #endif

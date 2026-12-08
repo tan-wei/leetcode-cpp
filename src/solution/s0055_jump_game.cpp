@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-24 13:14:47
- * Last Modified Date: 2026-10-24 19:23:25
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -81,7 +81,7 @@ TEST(Problem0055, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, Example2) {
@@ -91,7 +91,7 @@ TEST(Problem0055, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseSingleElementZero) {
@@ -101,7 +101,7 @@ TEST(Problem0055, AdditionalCaseSingleElementZero) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseSingleElementNonZero) {
@@ -111,7 +111,7 @@ TEST(Problem0055, AdditionalCaseSingleElementNonZero) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseFirstElementZeroFail) {
@@ -121,7 +121,7 @@ TEST(Problem0055, AdditionalCaseFirstElementZeroFail) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseTwoElementsReachable) {
@@ -131,7 +131,7 @@ TEST(Problem0055, AdditionalCaseTwoElementsReachable) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseFirstJumpDirectToEnd) {
@@ -141,7 +141,7 @@ TEST(Problem0055, AdditionalCaseFirstJumpDirectToEnd) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseSkipOverMiddleZero) {
@@ -151,7 +151,7 @@ TEST(Problem0055, AdditionalCaseSkipOverMiddleZero) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseAllZerosLongArray) {
@@ -161,7 +161,7 @@ TEST(Problem0055, AdditionalCaseAllZerosLongArray) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseConsecutiveStepOne) {
@@ -171,7 +171,7 @@ TEST(Problem0055, AdditionalCaseConsecutiveStepOne) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseStuckBeforeEnd) {
@@ -181,7 +181,7 @@ TEST(Problem0055, AdditionalCaseStuckBeforeEnd) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 TEST(Problem0055, AdditionalCaseLongJumpCrossZeros) {
@@ -191,7 +191,7 @@ TEST(Problem0055, AdditionalCaseLongJumpCrossZeros) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.canJump(nums), result);
+    ASSERT_EQ(solution.canJump(nums), result);
 }
 
 #endif

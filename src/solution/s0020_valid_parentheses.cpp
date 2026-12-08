@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-19 09:13:39
- * Last Modified Date: 2026-09-29 15:56:41
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -100,7 +100,7 @@ TEST(Problem0020, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValid(s), result);
+    ASSERT_EQ(solution.isValid(s), result);
 }
 
 TEST(Problem0020, Example2) {
@@ -110,7 +110,7 @@ TEST(Problem0020, Example2) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValid(s), result);
+    ASSERT_EQ(solution.isValid(s), result);
 }
 
 TEST(Problem0020, Example3) {
@@ -120,7 +120,7 @@ TEST(Problem0020, Example3) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValid(s), result);
+    ASSERT_EQ(solution.isValid(s), result);
 }
 
 TEST(Problem0020, Example4) {
@@ -130,7 +130,7 @@ TEST(Problem0020, Example4) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isValid(s), result);
+    ASSERT_EQ(solution.isValid(s), result);
 }
 
 TEST(Problem0020, Example5) {
@@ -140,7 +140,7 @@ TEST(Problem0020, Example5) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValid(s), result);
+    ASSERT_EQ(solution.isValid(s), result);
 }
 
 TEST(Problem0020, AdditionalCaseUnexpectedClosingBrace) {
@@ -150,7 +150,7 @@ TEST(Problem0020, AdditionalCaseUnexpectedClosingBrace) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isValid(s), result);
+    ASSERT_EQ(solution.isValid(s), result);
 }
 
 #endif

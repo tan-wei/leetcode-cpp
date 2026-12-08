@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-30 22:18:38
- * Last Modified Date: 2026-10-30 22:32:24
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -29,7 +29,7 @@
 // problem: https://leetcode.com/problems/rotate-list/
 // discuss: https://leetcode.com/problems/rotate-list/discuss/
 
-#include <list>
+#include <cstddef>
 
 // Utility headers
 #include "../util/linked_list.h"
@@ -115,7 +115,7 @@ TEST(Problem0061, Example1) {
 
     auto result = util::to_linked_list("[4,5,1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, Example2) {
@@ -126,7 +126,7 @@ TEST(Problem0061, Example2) {
 
     auto result = util::to_linked_list("[2,0,1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseEmptyList) {
@@ -137,7 +137,7 @@ TEST(Problem0061, AdditionalCaseEmptyList) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseSingleNodeK0) {
@@ -148,7 +148,7 @@ TEST(Problem0061, AdditionalCaseSingleNodeK0) {
 
     auto result = util::to_linked_list("[7]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseSingleNodeLargeK) {
@@ -159,7 +159,7 @@ TEST(Problem0061, AdditionalCaseSingleNodeLargeK) {
 
     auto result = util::to_linked_list("[7]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseKEqualsListLength) {
@@ -170,7 +170,7 @@ TEST(Problem0061, AdditionalCaseKEqualsListLength) {
 
     auto result = util::to_linked_list("[1,3,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseKIsOne) {
@@ -181,7 +181,7 @@ TEST(Problem0061, AdditionalCaseKIsOne) {
 
     auto result = util::to_linked_list("[8,2,4,6]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseKMultipleOfLength) {
@@ -192,7 +192,7 @@ TEST(Problem0061, AdditionalCaseKMultipleOfLength) {
 
     auto result = util::to_linked_list("[10,20,30]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseNegativeValueNodes) {
@@ -203,7 +203,7 @@ TEST(Problem0061, AdditionalCaseNegativeValueNodes) {
 
     auto result = util::to_linked_list("[0,2,-5,-3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 TEST(Problem0061, AdditionalCaseKZeroNonEmpty) {
@@ -214,7 +214,7 @@ TEST(Problem0061, AdditionalCaseKZeroNonEmpty) {
 
     auto result = util::to_linked_list("[1,2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.rotateRight(head, k), result);
 }
 
 #endif

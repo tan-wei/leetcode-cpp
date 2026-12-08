@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-07 16:00:43
- * Last Modified Date: 2026-11-07 18:05:44
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -75,7 +75,7 @@ TEST(Problem0069, Example1) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
 TEST(Problem0069, Example2) {
@@ -85,67 +85,67 @@ TEST(Problem0069, Example2) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
-TEST(Problem0069, AddtionalCaseCaseZero) {
+TEST(Problem0069, AdditionalCaseZero) {
     Solution solution;
 
     auto x = 0;
 
     auto result = 0;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
-TEST(Problem0069, AddtionalCaseCaseOne) {
+TEST(Problem0069, AdditionalCaseOne) {
     Solution solution;
 
     auto x = 1;
 
     auto result = 1;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
-TEST(Problem0069, AddtionalCaseCaseTwo) {
+TEST(Problem0069, AdditionalCaseTwo) {
     Solution solution;
 
     auto x = 2;
 
     auto result = 1;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
-TEST(Problem0069, AddtionalCaseCaseThree) {
+TEST(Problem0069, AdditionalCaseThree) {
     Solution solution;
 
     auto x = 3;
 
     auto result = 1;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
-TEST(Problem0069, AddtionalCaseCaseLargeNormal) {
+TEST(Problem0069, AdditionalCaseLargeNormal) {
     Solution solution;
 
     auto x = 2'147'395'599;
 
     auto result = 46'339;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
-TEST(Problem0069, AddtionalCaseCaseIntMax) {
+TEST(Problem0069, AdditionalCaseIntMax) {
     Solution solution;
 
     auto x = 2'147'483'647;
 
     auto result = 46'340;
 
-    EXPECT_EQ(solution.mySqrt(x), result);
+    ASSERT_EQ(solution.mySqrt(x), result);
 }
 
 #endif

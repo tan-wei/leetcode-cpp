@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-09 19:59:36
- * Last Modified Date: 2026-09-09 21:10:31
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -96,7 +96,7 @@ TEST(Problem0010, Example1) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
 TEST(Problem0010, Example2) {
@@ -107,7 +107,7 @@ TEST(Problem0010, Example2) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
 TEST(Problem0010, Example3) {
@@ -118,10 +118,10 @@ TEST(Problem0010, Example3) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase1) {
+TEST(Problem0010, AdditionalCaseLiteralMismatch) {
     Solution solution;
 
     auto s = "aa"s;
@@ -129,10 +129,10 @@ TEST(Problem0010, AdditionalCase1) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase2) {
+TEST(Problem0010, AdditionalCaseStarMismatch) {
     Solution solution;
 
     auto s = "aa"s;
@@ -140,10 +140,10 @@ TEST(Problem0010, AdditionalCase2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase3) {
+TEST(Problem0010, AdditionalCaseStarMatchesOne) {
     Solution solution;
 
     auto s = "aaa"s;
@@ -151,10 +151,10 @@ TEST(Problem0010, AdditionalCase3) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase4) {
+TEST(Problem0010, AdditionalCaseTrailingStarMismatch) {
     Solution solution;
 
     auto s = "aaa"s;
@@ -162,10 +162,10 @@ TEST(Problem0010, AdditionalCase4) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase5) {
+TEST(Problem0010, AdditionalCaseExactLiteralMatch) {
     Solution solution;
 
     auto s = "abc"s;
@@ -173,10 +173,10 @@ TEST(Problem0010, AdditionalCase5) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase6) {
+TEST(Problem0010, AdditionalCasePatternLongerThanString) {
     Solution solution;
 
     auto s = "abc"s;
@@ -184,10 +184,10 @@ TEST(Problem0010, AdditionalCase6) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase7) {
+TEST(Problem0010, AdditionalCaseSingleDot) {
     Solution solution;
 
     auto s = "a"s;
@@ -195,10 +195,10 @@ TEST(Problem0010, AdditionalCase7) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase8) {
+TEST(Problem0010, AdditionalCaseLeadingDot) {
     Solution solution;
 
     auto s = "ab"s;
@@ -206,10 +206,10 @@ TEST(Problem0010, AdditionalCase8) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase9) {
+TEST(Problem0010, AdditionalCaseMultipleDots) {
     Solution solution;
 
     auto s = "abc"s;
@@ -217,10 +217,10 @@ TEST(Problem0010, AdditionalCase9) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase10) {
+TEST(Problem0010, AdditionalCaseLeadingZeroMatchStar) {
     Solution solution;
 
     auto s = "aab"s;
@@ -228,10 +228,10 @@ TEST(Problem0010, AdditionalCase10) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase11) {
+TEST(Problem0010, AdditionalCaseStarBacktracking) {
     Solution solution;
 
     auto s = "aaa"s;
@@ -239,10 +239,10 @@ TEST(Problem0010, AdditionalCase11) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase12) {
+TEST(Problem0010, AdditionalCaseMultipleZeroMatchStars) {
     Solution solution;
 
     auto s = "aaa"s;
@@ -250,21 +250,10 @@ TEST(Problem0010, AdditionalCase12) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase13) {
-    Solution solution;
-
-    auto s = "ab"s;
-    auto p = ".*"s;
-
-    auto result = true;
-
-    EXPECT_EQ(solution.isMatch(s, p), result);
-}
-
-TEST(Problem0010, AdditionalCase14) {
+TEST(Problem0010, AdditionalCaseEmptyStringWithDotStar) {
     Solution solution;
 
     auto s = ""s;
@@ -272,10 +261,10 @@ TEST(Problem0010, AdditionalCase14) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase15) {
+TEST(Problem0010, AdditionalCaseDotStarWithSuffixMatch) {
     Solution solution;
 
     auto s = "abcdefg"s;
@@ -283,10 +272,10 @@ TEST(Problem0010, AdditionalCase15) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase16) {
+TEST(Problem0010, AdditionalCaseTrailingStarZeroMatch) {
     Solution solution;
 
     auto s = "a"s;
@@ -294,10 +283,10 @@ TEST(Problem0010, AdditionalCase16) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase17) {
+TEST(Problem0010, AdditionalCaseDotStarWithSuffixMismatch) {
     Solution solution;
 
     auto s = "ab"s;
@@ -305,10 +294,10 @@ TEST(Problem0010, AdditionalCase17) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase18) {
+TEST(Problem0010, AdditionalCaseConsecutiveSameCharStars) {
     Solution solution;
 
     auto s = "aab"s;
@@ -316,10 +305,10 @@ TEST(Problem0010, AdditionalCase18) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase19) {
+TEST(Problem0010, AdditionalCaseRepeatedStarsBacktrackingMismatch) {
     Solution solution;
 
     auto s = "aaaaaaaaaaaaab"s;
@@ -327,10 +316,10 @@ TEST(Problem0010, AdditionalCase19) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
-TEST(Problem0010, AdditionalCase20) {
+TEST(Problem0010, AdditionalCaseDotStarBeforeCharStar) {
     Solution solution;
 
     auto s = "bbbba"s;
@@ -338,7 +327,7 @@ TEST(Problem0010, AdditionalCase20) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-03 21:06:39
- * Last Modified Date: 2026-11-03 21:20:29
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -44,6 +44,7 @@
 // problem: https://leetcode.com/problems/valid-number/
 // discuss: https://leetcode.com/problems/valid-number/discuss/
 
+#include <cctype>
 #include <string>
 
 using namespace std;
@@ -101,7 +102,7 @@ TEST(Problem0065, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
 TEST(Problem0065, Example2) {
@@ -111,7 +112,7 @@ TEST(Problem0065, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
 TEST(Problem0065, Example3) {
@@ -121,200 +122,219 @@ TEST(Problem0065, Example3) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidIntegerSingleDigit) {
+TEST(Problem0065, AdditionalCaseValidIntegerSingleDigit) {
     Solution solution;
 
     auto s = "2"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidIntegerLeadingZeros) {
+TEST(Problem0065, AdditionalCaseValidIntegerLeadingZeros) {
     Solution solution;
 
     auto s = "0089"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidNegativeDecimal) {
+TEST(Problem0065, AdditionalCaseValidNegativeDecimal) {
     Solution solution;
 
     auto s = "-0.1"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidPositiveDecimalWithSign) {
+TEST(Problem0065, AdditionalCaseValidPositiveDecimalWithSign) {
     Solution solution;
 
     auto s = "+3.14"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidDecimalEndingWithDot) {
+TEST(Problem0065, AdditionalCaseValidDecimalEndingWithDot) {
     Solution solution;
 
     auto s = "4."s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidDecimalStartingWithDotAndSign) {
+TEST(Problem0065, AdditionalCaseValidDecimalStartingWithDotAndSign) {
     Solution solution;
 
     auto s = "-.9"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidScientificNotationLowercase) {
+TEST(Problem0065, AdditionalCaseValidScientificNotationLowercase) {
     Solution solution;
 
     auto s = "2e10"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
 TEST(Problem0065,
-     AdditionalCasealidScientificNotationUppercaseWithNegativeSign) {
+     AdditionalCaseValidScientificNotationUppercaseWithNegativeSign) {
     Solution solution;
 
     auto s = "-90E3"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidScientificNotationWithExponentSign) {
+TEST(Problem0065, AdditionalCaseValidScientificNotationWithExponentSign) {
     Solution solution;
 
     auto s = "3e+7"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
 TEST(Problem0065,
-     AdditionalCasealidScientificNotationWithBaseSignAndNegativeExponent) {
+     AdditionalCaseValidScientificNotationWithBaseSignAndNegativeExponent) {
     Solution solution;
 
     auto s = "+6e-1"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidComplexDecimalAndExponent) {
+TEST(Problem0065, AdditionalCaseValidComplexDecimalAndExponent) {
     Solution solution;
 
     auto s = "53.5e93"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasealidLongDecimalAndLargeExponent) {
+TEST(Problem0065, AdditionalCaseValidLongDecimalAndLargeExponent) {
     Solution solution;
 
     auto s = "-123.456e789"s;
+
     auto result = true;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-// --- 非法数字测试用例 ---
-
-TEST(Problem0065, AdditionalCasenvalidAlphabeticString) {
+TEST(Problem0065, AdditionalCaseInvalidAlphabeticString) {
     Solution solution;
 
     auto s = "abc"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidNumberWithTrailingLetter) {
+TEST(Problem0065, AdditionalCaseInvalidNumberWithTrailingLetter) {
     Solution solution;
 
     auto s = "1a"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidIncompleteExponent1) {
+TEST(Problem0065, AdditionalCaseInvalidIncompleteExponent1) {
     Solution solution;
 
     auto s = "1e"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidIncompleteExponent2) {
+TEST(Problem0065, AdditionalCaseInvalidIncompleteExponent2) {
     Solution solution;
 
     auto s = "e3"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidDecimalExponent) {
+TEST(Problem0065, AdditionalCaseInvalidDecimalExponent) {
     Solution solution;
 
     auto s = "99e2.5"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidDoubleSigns) {
+TEST(Problem0065, AdditionalCaseInvalidDoubleSigns) {
     Solution solution;
 
     auto s = "--6"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidConflictingSigns) {
+TEST(Problem0065, AdditionalCaseInvalidConflictingSigns) {
     Solution solution;
 
     auto s = "-+3"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidEmbeddedLetters) {
+TEST(Problem0065, AdditionalCaseInvalidEmbeddedLetters) {
     Solution solution;
 
     auto s = "95a54e53"s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
-TEST(Problem0065, AdditionalCasenvalidMultipleDots) {
+TEST(Problem0065, AdditionalCaseInvalidMultipleDots) {
     Solution solution;
 
     auto s = ".."s;
+
     auto result = false;
 
-    EXPECT_EQ(solution.isNumber(s), result);
+    ASSERT_EQ(solution.isNumber(s), result);
 }
 
 #endif

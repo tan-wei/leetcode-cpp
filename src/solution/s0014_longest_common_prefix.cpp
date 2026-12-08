@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-13 13:17:05
- * Last Modified Date: 2026-09-13 13:55:43
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -70,7 +70,7 @@ TEST(Problem0014, Example1) {
 
     auto result = "fl"s;
 
-    EXPECT_EQ(solution.longestCommonPrefix(strs), result);
+    ASSERT_EQ(solution.longestCommonPrefix(strs), result);
 }
 
 TEST(Problem0014, Example2) {
@@ -80,7 +80,7 @@ TEST(Problem0014, Example2) {
 
     auto result = ""s;
 
-    EXPECT_EQ(solution.longestCommonPrefix(strs), result);
+    ASSERT_EQ(solution.longestCommonPrefix(strs), result);
 }
 
 #endif

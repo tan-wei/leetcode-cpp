@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-29 18:48:43
- * Last Modified Date: 2026-09-29 20:21:52
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -82,7 +82,7 @@ TEST(Problem0030, Example1) {
 
     vector<int> result = {0, 9};
 
-    EXPECT_EQ(solution.findSubstring(s, words), result);
+    ASSERT_EQ(solution.findSubstring(s, words), result);
 }
 
 TEST(Problem0030, Example2) {
@@ -94,7 +94,7 @@ TEST(Problem0030, Example2) {
 
     vector<int> result = {0, 9};
 
-    EXPECT_EQ(solution.findSubstring(s, words), result);
+    ASSERT_EQ(solution.findSubstring(s, words), result);
 }
 
 TEST(Problem0030, Example3) {
@@ -106,7 +106,7 @@ TEST(Problem0030, Example3) {
 
     vector<int> result = {6, 9, 12};
 
-    EXPECT_EQ(solution.findSubstring(s, words), result);
+    ASSERT_EQ(solution.findSubstring(s, words), result);
 }
 
 #endif

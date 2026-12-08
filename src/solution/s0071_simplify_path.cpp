@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-09 15:48:42
- * Last Modified Date: 2026-11-09 16:53:12
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -126,7 +126,7 @@ TEST(Problem0071, Example1) {
 
     auto result = "/home"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, Example2) {
@@ -136,7 +136,7 @@ TEST(Problem0071, Example2) {
 
     auto result = "/home/foo"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, Example3) {
@@ -146,7 +146,7 @@ TEST(Problem0071, Example3) {
 
     auto result = "/home/user/Pictures"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, Example4) {
@@ -156,7 +156,7 @@ TEST(Problem0071, Example4) {
 
     auto result = "/"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, Example5) {
@@ -166,7 +166,7 @@ TEST(Problem0071, Example5) {
 
     auto result = "/.../b/d"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, AdditionalCaseOnlyRoot) {
@@ -176,7 +176,7 @@ TEST(Problem0071, AdditionalCaseOnlyRoot) {
 
     auto result = "/"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, AdditionalCaseMultiDotDir) {
@@ -186,7 +186,7 @@ TEST(Problem0071, AdditionalCaseMultiDotDir) {
 
     auto result = "/abc"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, AdditionalCaseSequentialDot) {
@@ -196,7 +196,7 @@ TEST(Problem0071, AdditionalCaseSequentialDot) {
 
     auto result = "/a/b/c"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 TEST(Problem0071, AdditionalCaseContinuousParent) {
@@ -206,7 +206,7 @@ TEST(Problem0071, AdditionalCaseContinuousParent) {
 
     auto result = "/a/d"s;
 
-    EXPECT_EQ(solution.simplifyPath(path), result);
+    ASSERT_EQ(solution.simplifyPath(path), result);
 }
 
 #endif

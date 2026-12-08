@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-12-02 19:51:05
- * Last Modified Date: 2026-12-02 20:06:36
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -101,9 +101,6 @@ public:
 #if defined(ENABLE_GTEST)
 #include <gtest/gtest.h>
 
-// gtest utility headers
-#include "../util/tree_gtest.h"
-
 TEST(Problem0094, Example1) {
     Solution solution;
 
@@ -111,7 +108,7 @@ TEST(Problem0094, Example1) {
 
     vector<int> result = {1, 3, 2};
 
-    EXPECT_EQ(solution.inorderTraversal(root), result);
+    ASSERT_EQ(solution.inorderTraversal(root), result);
 }
 
 TEST(Problem0094, Example2) {
@@ -121,7 +118,7 @@ TEST(Problem0094, Example2) {
 
     vector<int> result = {4, 2, 6, 5, 7, 1, 3, 9, 8};
 
-    EXPECT_EQ(solution.inorderTraversal(root), result);
+    ASSERT_EQ(solution.inorderTraversal(root), result);
 }
 
 TEST(Problem0094, Example3) {
@@ -131,7 +128,7 @@ TEST(Problem0094, Example3) {
 
     vector<int> result = {};
 
-    EXPECT_EQ(solution.inorderTraversal(root), result);
+    ASSERT_EQ(solution.inorderTraversal(root), result);
 }
 
 TEST(Problem0094, Example4) {
@@ -141,7 +138,7 @@ TEST(Problem0094, Example4) {
 
     vector<int> result = {1};
 
-    EXPECT_EQ(solution.inorderTraversal(root), result);
+    ASSERT_EQ(solution.inorderTraversal(root), result);
 }
 
 TEST(Problem0094, AdditionalCaseLeftSkewedTree) {
@@ -151,7 +148,7 @@ TEST(Problem0094, AdditionalCaseLeftSkewedTree) {
 
     vector<int> result = {1, 2, 3};
 
-    EXPECT_EQ(solution.inorderTraversal(root), result);
+    ASSERT_EQ(solution.inorderTraversal(root), result);
 }
 
 TEST(Problem0094, AdditionalCaseLeftSubtreeWithRightChild) {
@@ -161,7 +158,7 @@ TEST(Problem0094, AdditionalCaseLeftSubtreeWithRightChild) {
 
     vector<int> result = {1, 2, 3, 4};
 
-    EXPECT_EQ(solution.inorderTraversal(root), result);
+    ASSERT_EQ(solution.inorderTraversal(root), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-11 23:16:33
- * Last Modified Date: 2026-09-29 15:42:36
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -166,7 +166,7 @@ TEST(Problem0012, Example1) {
 
     auto result = "MMMDCCXLIX"s;
 
-    EXPECT_EQ(solution.intToRoman(num), result);
+    ASSERT_EQ(solution.intToRoman(num), result);
 }
 
 TEST(Problem0012, Example2) {
@@ -176,7 +176,7 @@ TEST(Problem0012, Example2) {
 
     auto result = "LVIII"s;
 
-    EXPECT_EQ(solution.intToRoman(num), result);
+    ASSERT_EQ(solution.intToRoman(num), result);
 }
 
 TEST(Problem0012, Example3) {
@@ -186,7 +186,7 @@ TEST(Problem0012, Example3) {
 
     auto result = "MCMXCIV"s;
 
-    EXPECT_EQ(solution.intToRoman(num), result);
+    ASSERT_EQ(solution.intToRoman(num), result);
 }
 
 TEST(Problem0012, AdditionalCaseFourHundredAndSubtractiveForms) {
@@ -196,7 +196,7 @@ TEST(Problem0012, AdditionalCaseFourHundredAndSubtractiveForms) {
 
     auto result = "CDXLIV"s;
 
-    EXPECT_EQ(solution.intToRoman(num), result);
+    ASSERT_EQ(solution.intToRoman(num), result);
 }
 
 TEST(Problem0012, AdditionalCaseRepeatedTens) {
@@ -206,7 +206,7 @@ TEST(Problem0012, AdditionalCaseRepeatedTens) {
 
     auto result = "XXXIX"s;
 
-    EXPECT_EQ(solution.intToRoman(num), result);
+    ASSERT_EQ(solution.intToRoman(num), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-13 19:09:31
- * Last Modified Date: 2026-10-13 20:36:39
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -66,7 +66,7 @@ TEST(Problem0044, Example1) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
 TEST(Problem0044, Example2) {
@@ -78,7 +78,7 @@ TEST(Problem0044, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
 TEST(Problem0044, Example3) {
@@ -90,7 +90,7 @@ TEST(Problem0044, Example3) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isMatch(s, p), result);
+    ASSERT_EQ(solution.isMatch(s, p), result);
 }
 
 #endif

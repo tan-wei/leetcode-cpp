@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-27 20:08:50
- * Last Modified Date: 2026-10-27 20:22:03
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -74,7 +74,7 @@ TEST(Problem0058, Example1) {
 
     auto result = 5;
 
-    EXPECT_EQ(solution.lengthOfLastWord(s), result);
+    ASSERT_EQ(solution.lengthOfLastWord(s), result);
 }
 
 TEST(Problem0058, Example2) {
@@ -84,7 +84,7 @@ TEST(Problem0058, Example2) {
 
     auto result = 4;
 
-    EXPECT_EQ(solution.lengthOfLastWord(s), result);
+    ASSERT_EQ(solution.lengthOfLastWord(s), result);
 }
 
 TEST(Problem0058, Example3) {
@@ -94,7 +94,7 @@ TEST(Problem0058, Example3) {
 
     auto result = 6;
 
-    EXPECT_EQ(solution.lengthOfLastWord(s), result);
+    ASSERT_EQ(solution.lengthOfLastWord(s), result);
 }
 
 #endif

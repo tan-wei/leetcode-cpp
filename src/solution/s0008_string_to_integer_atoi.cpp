@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-07 19:38:08
- * Last Modified Date: 2026-09-29 15:14:00
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -84,6 +84,7 @@
 // problem: https://leetcode.com/problems/string-to-integer-atoi/
 // discuss: https://leetcode.com/problems/string-to-integer-atoi/discuss/
 
+#include <cctype>
 #include <limits>
 #include <string>
 
@@ -156,7 +157,7 @@ TEST(Problem0008, Example1) {
 
     auto result = 42;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, Example2) {
@@ -166,7 +167,7 @@ TEST(Problem0008, Example2) {
 
     auto result = -42;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, Example3) {
@@ -176,7 +177,7 @@ TEST(Problem0008, Example3) {
 
     auto result = 1'337;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, Example4) {
@@ -186,7 +187,7 @@ TEST(Problem0008, Example4) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, Example5) {
@@ -196,7 +197,7 @@ TEST(Problem0008, Example5) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, AdditionalCaseEmptyString) {
@@ -206,7 +207,7 @@ TEST(Problem0008, AdditionalCaseEmptyString) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, AdditionalCaseSignWithoutDigits) {
@@ -216,7 +217,7 @@ TEST(Problem0008, AdditionalCaseSignWithoutDigits) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, AdditionalCasePositiveOverflow) {
@@ -226,7 +227,7 @@ TEST(Problem0008, AdditionalCasePositiveOverflow) {
 
     auto result = numeric_limits<int>::max();
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 TEST(Problem0008, AdditionalCaseNegativeOverflow) {
@@ -236,7 +237,7 @@ TEST(Problem0008, AdditionalCaseNegativeOverflow) {
 
     auto result = numeric_limits<int>::min();
 
-    EXPECT_EQ(solution.myAtoi(s), result);
+    ASSERT_EQ(solution.myAtoi(s), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-12-01 23:32:51
- * Last Modified Date: 2026-12-01 23:47:23
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -38,6 +38,7 @@
 // problem: https://leetcode.com/problems/restore-ip-addresses/
 // discuss: https://leetcode.com/problems/restore-ip-addresses/discuss/
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -130,7 +131,7 @@ TEST(Problem0093, Example1) {
 
     vector<string> result = {"255.255.11.135", "255.255.111.35"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -141,7 +142,7 @@ TEST(Problem0093, Example2) {
 
     vector<string> result = {"0.0.0.0"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -153,7 +154,7 @@ TEST(Problem0093, Example3) {
     vector<string> result = {
         "1.0.10.23", "1.0.102.3", "10.1.0.23", "10.10.2.3", "101.0.2.3"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -164,7 +165,7 @@ TEST(Problem0093, AdditionalCaseTooShort) {
 
     vector<string> result = {};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -175,7 +176,7 @@ TEST(Problem0093, AdditionalCaseTooLong) {
 
     vector<string> result = {};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -186,7 +187,7 @@ TEST(Problem0093, AdditionalCaseLengthTwelveValid) {
 
     vector<string> result = {"255.255.255.255"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -197,7 +198,7 @@ TEST(Problem0093, AdditionalCaseLengthTwelveInvalid) {
 
     vector<string> result = {};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -211,7 +212,7 @@ TEST(Problem0093, AdditionalCaseThreeDigitBranches) {
         "19.216.81.11", "192.1.68.111", "192.16.8.111", "192.16.81.11",
         "192.168.1.11", "192.168.11.1"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -223,7 +224,7 @@ TEST(Problem0093, AdditionalCaseLeadingDigitOverTwoAndOver255) {
     vector<string> result = {"9.9.92.56", "9.99.2.56", "9.99.25.6",
                              "99.9.2.56", "99.9.25.6", "99.92.5.6"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -234,7 +235,7 @@ TEST(Problem0093, AdditionalCaseLeadingZeroInvalid) {
 
     vector<string> result = {"0.10.0.10", "0.100.1.0"};
 
-    EXPECT_THAT(solution.restoreIpAddresses(s),
+    ASSERT_THAT(solution.restoreIpAddresses(s),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

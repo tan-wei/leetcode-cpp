@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-16 20:01:14
- * Last Modified Date: 2026-09-16 20:59:03
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -85,7 +85,7 @@ TEST(Problem0017, Example1) {
     vector<string> result = {
         "ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"};
 
-    EXPECT_THAT(solution.letterCombinations(digits),
+    ASSERT_THAT(solution.letterCombinations(digits),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -96,7 +96,7 @@ TEST(Problem0017, Example2) {
 
     vector<string> result = {"a", "b", "c"};
 
-    EXPECT_THAT(solution.letterCombinations(digits),
+    ASSERT_THAT(solution.letterCombinations(digits),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -107,7 +107,7 @@ TEST(Problem0017, AdditionalCaseEmptyDigits) {
 
     vector<string> result = {};
 
-    EXPECT_EQ(solution.letterCombinations(digits), result);
+    ASSERT_EQ(solution.letterCombinations(digits), result);
 }
 
 TEST(Problem0017, AdditionalCaseDigitsWithFourLetters) {
@@ -117,7 +117,7 @@ TEST(Problem0017, AdditionalCaseDigitsWithFourLetters) {
 
     vector<string> result = {"p", "q", "r", "s"};
 
-    EXPECT_THAT(solution.letterCombinations(digits),
+    ASSERT_THAT(solution.letterCombinations(digits),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -129,7 +129,7 @@ TEST(Problem0017, AdditionalCaseSameDigitsRepeated) {
     vector<string> result = {
         "aa", "ab", "ac", "ba", "bb", "bc", "ca", "cb", "cc"};
 
-    EXPECT_THAT(solution.letterCombinations(digits),
+    ASSERT_THAT(solution.letterCombinations(digits),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -141,7 +141,7 @@ TEST(Problem0017, AdditionalCaseMixedThreeAndFourLetterDigits) {
     vector<string> result = {
         "ap", "aq", "ar", "as", "bp", "bq", "br", "bs", "cp", "cq", "cr", "cs"};
 
-    EXPECT_THAT(solution.letterCombinations(digits),
+    ASSERT_THAT(solution.letterCombinations(digits),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -153,11 +153,11 @@ TEST(Problem0017, AdditionalCaseMaxConstraintLengthFourDigits) {
     // 3 * 3 * 3 * 3 = 81 combinations
     auto actual = solution.letterCombinations(digits);
 
-    EXPECT_EQ(actual.size(), 81);
+    ASSERT_EQ(actual.size(), 81);
 
     // Sample some to check
-    EXPECT_THAT(actual, ::testing::Contains("adgj"));
-    EXPECT_THAT(actual, ::testing::Contains("cfil"));
+    ASSERT_THAT(actual, ::testing::Contains("adgj"));
+    ASSERT_THAT(actual, ::testing::Contains("cfil"));
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-14 19:39:17
- * Last Modified Date: 2026-09-14 20:14:17
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -42,6 +42,7 @@
 // discuss: https://leetcode.com/problems/3sum/discuss/
 
 #include <algorithm>
+#include <cstddef>
 #include <vector>
 
 using namespace std;
@@ -115,7 +116,7 @@ TEST(Problem0015, Example1) {
 
     vector<vector<int>> result = {{-1, -1, 2}, {-1, 0, 1}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, Example2) {
@@ -125,7 +126,7 @@ TEST(Problem0015, Example2) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, Example3) {
@@ -135,7 +136,7 @@ TEST(Problem0015, Example3) {
 
     vector<vector<int>> result = {{0, 0, 0}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseLessThanThreeElements) {
@@ -145,7 +146,7 @@ TEST(Problem0015, AdditionalCaseLessThanThreeElements) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseExactlyThreeNoZeroSum) {
@@ -155,7 +156,7 @@ TEST(Problem0015, AdditionalCaseExactlyThreeNoZeroSum) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseExactlyThreeZeroSum) {
@@ -165,7 +166,7 @@ TEST(Problem0015, AdditionalCaseExactlyThreeZeroSum) {
 
     vector<vector<int>> result = {{-1, 0, 1}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseAllZeros) {
@@ -175,7 +176,7 @@ TEST(Problem0015, AdditionalCaseAllZeros) {
 
     vector<vector<int>> result = {{0, 0, 0}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseAllPositiveNumbers) {
@@ -185,7 +186,7 @@ TEST(Problem0015, AdditionalCaseAllPositiveNumbers) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseAllNegativeNumbers) {
@@ -195,7 +196,7 @@ TEST(Problem0015, AdditionalCaseAllNegativeNumbers) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseHeavyDuplicatesWithFewMatches) {
@@ -205,7 +206,7 @@ TEST(Problem0015, AdditionalCaseHeavyDuplicatesWithFewMatches) {
 
     vector<vector<int>> result = {{-2, 0, 2}, {0, 0, 0}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseMultipleUniqueTriplets) {
@@ -215,7 +216,7 @@ TEST(Problem0015, AdditionalCaseMultipleUniqueTriplets) {
 
     vector<vector<int>> result = {{-1, -1, 2}, {-1, 0, 1}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, AdditionalCaseLargeValuesNearConstraints) {
@@ -225,7 +226,7 @@ TEST(Problem0015, AdditionalCaseLargeValuesNearConstraints) {
 
     vector<vector<int>> result = {{-100'000, 0, 100'000}, {-50'000, 0, 50'000}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, TimeLimitExceededCaseLargeAllZeros) {
@@ -235,7 +236,7 @@ TEST(Problem0015, TimeLimitExceededCaseLargeAllZeros) {
 
     vector<vector<int>> result = {{0, 0, 0}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, TimeLimitExceededCaseLargeWorstCaseNoTriplets) {
@@ -243,13 +244,13 @@ TEST(Problem0015, TimeLimitExceededCaseLargeWorstCaseNoTriplets) {
 
     vector<int> nums;
     nums.reserve(3'000);
-    for (int i = 1; i <= 3'000; ++i) {
+    for (auto i = 1; i <= 3'000; ++i) {
         nums.push_back(i);
     }
 
     vector<vector<int>> result = {};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 TEST(Problem0015, TimeLimitExceededCaseLargeManyDuplicatesNegativeAndPositive) {
@@ -257,16 +258,16 @@ TEST(Problem0015, TimeLimitExceededCaseLargeManyDuplicatesNegativeAndPositive) {
 
     vector<int> nums;
     nums.reserve(3'000);
-    for (int i = 0; i < 1'000; ++i) {
+    for (auto i = 0; i < 1'000; ++i) {
         nums.push_back(-2);
     }
-    for (int i = 0; i < 2'000; ++i) {
+    for (auto i = 0; i < 2'000; ++i) {
         nums.push_back(1);
     }
 
     vector<vector<int>> result = {{-2, 1, 1}};
 
-    EXPECT_EQ(solution.threeSum(nums), result);
+    ASSERT_EQ(solution.threeSum(nums), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-28 18:41:54
- * Last Modified Date: 2026-09-28 19:41:07
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -89,7 +89,7 @@ TEST(Problem0029, Example1) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, Example2) {
@@ -100,7 +100,7 @@ TEST(Problem0029, Example2) {
 
     auto result = -2;
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseOverflowBoundary) {
@@ -111,7 +111,7 @@ TEST(Problem0029, AdditionalCaseOverflowBoundary) {
 
     auto result = std::numeric_limits<int>::max(); // 2147483647
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseMinIntDividedByOne) {
@@ -122,7 +122,7 @@ TEST(Problem0029, AdditionalCaseMinIntDividedByOne) {
 
     auto result = std::numeric_limits<int>::min();
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseMinIntDividedBySelf) {
@@ -133,7 +133,7 @@ TEST(Problem0029, AdditionalCaseMinIntDividedBySelf) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseBothNegative) {
@@ -144,7 +144,7 @@ TEST(Problem0029, AdditionalCaseBothNegative) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseDividendIsZero) {
@@ -155,7 +155,7 @@ TEST(Problem0029, AdditionalCaseDividendIsZero) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseDividendSmallerThanDivisor) {
@@ -166,7 +166,7 @@ TEST(Problem0029, AdditionalCaseDividendSmallerThanDivisor) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseMaxIntOperationsPositive) {
@@ -177,7 +177,7 @@ TEST(Problem0029, AdditionalCaseMaxIntOperationsPositive) {
 
     auto result = std::numeric_limits<int>::max();
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 TEST(Problem0029, AdditionalCaseMaxIntOperationsNegative) {
@@ -188,7 +188,7 @@ TEST(Problem0029, AdditionalCaseMaxIntOperationsNegative) {
 
     auto result = -std::numeric_limits<int>::max();
 
-    EXPECT_EQ(solution.divide(dividend, divisor), result);
+    ASSERT_EQ(solution.divide(dividend, divisor), result);
 }
 
 #endif

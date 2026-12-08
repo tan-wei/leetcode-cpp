@@ -2,7 +2,7 @@
  * File              :
  * s0028_find_the_index_of_the_first_occurrence_in_a_string.cpp Project :
  * leetcode-cpp Author            : Wei Tan <tanwei.winterreise@gmail.com> Date
- * : 2026-09-27 17:13:02 Last Modified Date: 2026-09-27 17:16:38 Last Modified
+ * : 2026-09-27 17:13:02 Last Modified Date: 2026-12-08 13:02:26 Last Modified
  * By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -80,7 +80,7 @@ TEST(Problem0028, Example1) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), result);
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, Example2) {
@@ -91,7 +91,7 @@ TEST(Problem0028, Example2) {
 
     auto result = -1;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), result);
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseEqualStrings) {
@@ -100,7 +100,9 @@ TEST(Problem0028, AdditionalCaseEqualStrings) {
     auto haystack = "hello"s;
     auto needle = "hello"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), 0);
+    auto result = 0;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseNeedleAtEnd) {
@@ -109,7 +111,9 @@ TEST(Problem0028, AdditionalCaseNeedleAtEnd) {
     auto haystack = "hello"s;
     auto needle = "lo"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), 3);
+    auto result = 3;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseSingleCharMatch) {
@@ -118,7 +122,9 @@ TEST(Problem0028, AdditionalCaseSingleCharMatch) {
     auto haystack = "a"s;
     auto needle = "a"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), 0);
+    auto result = 0;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseSingleCharNoMatch) {
@@ -127,7 +133,9 @@ TEST(Problem0028, AdditionalCaseSingleCharNoMatch) {
     auto haystack = "a"s;
     auto needle = "b"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), -1);
+    auto result = -1;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseNoMatchPrefixMismatch) {
@@ -136,7 +144,9 @@ TEST(Problem0028, AdditionalCaseNoMatchPrefixMismatch) {
     auto haystack = "mississippi"s;
     auto needle = "issip"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), 4);
+    auto result = 4;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseRepeatedCharacters) {
@@ -145,7 +155,9 @@ TEST(Problem0028, AdditionalCaseRepeatedCharacters) {
     auto haystack = "aaaaa"s;
     auto needle = "bba"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), -1);
+    auto result = -1;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 TEST(Problem0028, AdditionalCaseNeedleIsLonger) {
@@ -154,7 +166,9 @@ TEST(Problem0028, AdditionalCaseNeedleIsLonger) {
     auto haystack = "abc"s;
     auto needle = "abcd"s;
 
-    EXPECT_EQ(solution.strStr(haystack, needle), -1);
+    auto result = -1;
+
+    ASSERT_EQ(solution.strStr(haystack, needle), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-19 19:50:42
- * Last Modified Date: 2026-11-19 21:30:26
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -105,7 +105,7 @@ TEST(Problem0081, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, Example2) {
@@ -116,7 +116,7 @@ TEST(Problem0081, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseShrinkDuplicatesFound) {
@@ -127,7 +127,7 @@ TEST(Problem0081, AdditionalCaseShrinkDuplicatesFound) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseShrinkDuplicatesNotFound) {
@@ -138,7 +138,7 @@ TEST(Problem0081, AdditionalCaseShrinkDuplicatesNotFound) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseFirstHalfSortedTargetInFirstHalf) {
@@ -149,7 +149,7 @@ TEST(Problem0081, AdditionalCaseFirstHalfSortedTargetInFirstHalf) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseFirstHalfSortedTargetNotInFirstHalf) {
@@ -160,7 +160,7 @@ TEST(Problem0081, AdditionalCaseFirstHalfSortedTargetNotInFirstHalf) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseSecondHalfSortedTargetInSecondHalf) {
@@ -171,7 +171,7 @@ TEST(Problem0081, AdditionalCaseSecondHalfSortedTargetInSecondHalf) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseSecondHalfSortedTargetNotInSecondHalf) {
@@ -182,7 +182,7 @@ TEST(Problem0081, AdditionalCaseSecondHalfSortedTargetNotInSecondHalf) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseSingleElementFound) {
@@ -193,7 +193,7 @@ TEST(Problem0081, AdditionalCaseSingleElementFound) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 TEST(Problem0081, AdditionalCaseSingleElementNotFound) {
@@ -204,7 +204,7 @@ TEST(Problem0081, AdditionalCaseSingleElementNotFound) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.search(nums, target), result);
+    ASSERT_EQ(solution.search(nums, target), result);
 }
 
 #endif

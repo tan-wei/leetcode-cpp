@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-18 20:04:15
- * Last Modified Date: 2026-11-18 20:16:23
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -96,11 +96,10 @@ TEST(Problem0080, Example1) {
 
     vector<int> nums = {1, 1, 1, 2, 2, 3};
 
-    vector<int> expected = {1, 1, 2, 2, 3};
+    vector<int> result = {1, 1, 2, 2, 3};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 TEST(Problem0080, Example2) {
@@ -108,66 +107,65 @@ TEST(Problem0080, Example2) {
 
     vector<int> nums = {0, 0, 1, 1, 1, 1, 2, 3, 3};
 
-    vector<int> expected = {0, 0, 1, 1, 2, 3, 3};
+    vector<int> result = {0, 0, 1, 1, 2, 3, 3};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 TEST(Problem0080, AdditionalCaseSingleElement) {
     Solution solution;
 
     vector<int> nums = {1};
-    vector<int> expected = {1};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    vector<int> result = {1};
+
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 TEST(Problem0080, AdditionalCaseNoDuplicates) {
     Solution solution;
 
     vector<int> nums = {1, 2, 3, 4};
-    vector<int> expected = {1, 2, 3, 4};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    vector<int> result = {1, 2, 3, 4};
+
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 TEST(Problem0080, AdditionalCaseAllDuplicatesExceedingTwo) {
     Solution solution;
 
     vector<int> nums = {1, 1, 1, 1, 1};
-    vector<int> expected = {1, 1};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    vector<int> result = {1, 1};
+
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 TEST(Problem0080, AdditionalCaseMixedDuplicates) {
     Solution solution;
 
     vector<int> nums = {1, 1, 1, 2, 2, 2, 3, 3};
-    vector<int> expected = {1, 1, 2, 2, 3, 3};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    vector<int> result = {1, 1, 2, 2, 3, 3};
+
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 TEST(Problem0080, AdditionalCaseNegativeAndZero) {
     Solution solution;
 
     vector<int> nums = {-3, -1, -1, 0, 0, 0, 2, 2};
-    vector<int> expected = {-3, -1, -1, 0, 0, 2, 2};
 
-    EXPECT_EQ(solution.removeDuplicates(nums), expected.size());
-    EXPECT_EQ(vector<int>(nums.begin(), nums.begin() + expected.size()),
-              expected);
+    vector<int> result = {-3, -1, -1, 0, 0, 2, 2};
+
+    ASSERT_EQ(solution.removeDuplicates(nums), result.size());
+    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + result.size()), result);
 }
 
 #endif

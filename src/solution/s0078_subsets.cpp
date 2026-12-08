@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-16 19:45:20
- * Last Modified Date: 2026-11-16 21:40:50
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -73,7 +73,7 @@ TEST(Problem0078, Example1) {
     vector<vector<int>> result = {
         {}, {1}, {2}, {1, 2}, {3}, {1, 3}, {2, 3}, {1, 2, 3}};
 
-    EXPECT_THAT(solution.subsets(nums),
+    ASSERT_THAT(solution.subsets(nums),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -84,7 +84,7 @@ TEST(Problem0078, Example2) {
 
     vector<vector<int>> result = {{}, {0}};
 
-    EXPECT_THAT(solution.subsets(nums),
+    ASSERT_THAT(solution.subsets(nums),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

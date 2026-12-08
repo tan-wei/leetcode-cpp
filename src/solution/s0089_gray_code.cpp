@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-27 20:34:39
- * Last Modified Date: 2026-11-27 21:34:56
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -80,6 +80,7 @@ public:
 
 #include <algorithm>
 #include <bit>
+#include <cstddef>
 #include <unordered_set>
 
 bool isValidGray(const vector<int>& seq) {
@@ -120,20 +121,20 @@ bool isValidGray(const vector<int>& seq) {
 }
 
 TEST(Problem0089, InvalidGrayCodeCases) {
-    EXPECT_FALSE(isValidGray({}));
-    EXPECT_FALSE(isValidGray({0, 1, 2}));
-    EXPECT_FALSE(isValidGray({0, 0, 1, 3}));
-    EXPECT_FALSE(isValidGray({0, 1, 5, 4}));
-    EXPECT_FALSE(isValidGray({0, 3, 2, 1}));
-    EXPECT_FALSE(isValidGray({0, 1, 3, 0}));
-    EXPECT_FALSE(isValidGray({0, 2, 3, 1, 5, 4, 6, 7}));
+    ASSERT_FALSE(isValidGray({}));
+    ASSERT_FALSE(isValidGray({0, 1, 2}));
+    ASSERT_FALSE(isValidGray({0, 0, 1, 3}));
+    ASSERT_FALSE(isValidGray({0, 1, 5, 4}));
+    ASSERT_FALSE(isValidGray({0, 3, 2, 1}));
+    ASSERT_FALSE(isValidGray({0, 1, 3, 0}));
+    ASSERT_FALSE(isValidGray({0, 2, 3, 1, 5, 4, 6, 7}));
 }
 
 TEST(Problem0089, AllCases) {
     Solution solution;
 
     for (auto n = 1; n <= 16; ++n) {
-        EXPECT_TRUE(isValidGray(solution.grayCode(n)));
+        ASSERT_TRUE(isValidGray(solution.grayCode(n)));
     }
 }
 

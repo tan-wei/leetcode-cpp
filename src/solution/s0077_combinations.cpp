@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-15 11:38:56
- * Last Modified Date: 2026-11-15 17:21:33
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -78,7 +78,7 @@ TEST(Problem0077, Example1) {
     vector<vector<int>> result = {
         {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4}};
 
-    EXPECT_THAT(solution.combine(n, k),
+    ASSERT_THAT(solution.combine(n, k),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -90,7 +90,7 @@ TEST(Problem0077, Example2) {
 
     vector<vector<int>> result = {{1}};
 
-    EXPECT_THAT(solution.combine(n, k),
+    ASSERT_THAT(solution.combine(n, k),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

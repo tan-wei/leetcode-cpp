@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-26 11:39:56
- * Last Modified Date: 2026-09-27 17:14:14
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -89,10 +89,9 @@ TEST(Problem0027, Example1) {
 
     vector<int> result = {2, 2};
 
-    EXPECT_EQ(solution.removeElement(nums, val), result.size());
-    EXPECT_THAT(vector<int>(nums.begin(), nums.begin() + result.size()),
-                ::testing::UnorderedElementsAreArray(vector<int>(
-                    result.begin(), result.begin() + result.size())));
+    ASSERT_EQ(solution.removeElement(nums, val), result.size());
+    ASSERT_THAT(vector<int>(nums.begin(), nums.begin() + result.size()),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 TEST(Problem0027, Example2) {
@@ -103,10 +102,9 @@ TEST(Problem0027, Example2) {
 
     vector<int> result = {0, 1, 4, 0, 3};
 
-    EXPECT_EQ(solution.removeElement(nums, val), result.size());
-    EXPECT_THAT(vector<int>(nums.begin(), nums.begin() + result.size()),
-                ::testing::UnorderedElementsAreArray(vector<int>(
-                    result.begin(), result.begin() + result.size())));
+    ASSERT_EQ(solution.removeElement(nums, val), result.size());
+    ASSERT_THAT(vector<int>(nums.begin(), nums.begin() + result.size()),
+                ::testing::UnorderedElementsAreArray(result));
 }
 
 #endif

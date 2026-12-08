@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-04 15:38:27
- * Last Modified Date: 2026-09-05 14:52:28
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -65,7 +65,7 @@ TEST(Problem0005, Example1) {
 
     auto result = "bab"s;
 
-    EXPECT_EQ(solution.longestPalindrome(s), result);
+    ASSERT_EQ(solution.longestPalindrome(s), result);
 }
 
 TEST(Problem0005, Example2) {
@@ -75,19 +75,18 @@ TEST(Problem0005, Example2) {
 
     auto result = "bb"s;
 
-    EXPECT_EQ(solution.longestPalindrome(s), result);
+    ASSERT_EQ(solution.longestPalindrome(s), result);
 }
 
 TEST(Problem0005, TimeLimitExceededCase1) {
     GTEST_SKIP() << "TLE";
-
     Solution solution;
 
     auto s = "babaddtattarrattatddetartrateedredividerb"s;
 
     auto result = "bb"s;
 
-    EXPECT_EQ(solution.longestPalindrome(s), result);
+    ASSERT_EQ(solution.longestPalindrome(s), result);
 }
 
 #endif

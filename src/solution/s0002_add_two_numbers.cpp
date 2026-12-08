@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-01 19:58:40
- * Last Modified Date: 2026-09-22 09:31:24
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -38,7 +38,6 @@
 // problem: https://leetcode.com/problems/add-two-numbers/
 // discuss: https://leetcode.com/problems/add-two-numbers/discuss/
 
-#include <list>
 #include <memory>
 
 // Utility headers
@@ -118,7 +117,7 @@ TEST(Problem0002, Example1) {
 
     auto* result = solution.addTwoNumbers(l1, l2);
 
-    EXPECT_EQ_LINKED_LIST(result, expected);
+    ASSERT_EQ_LINKED_LIST(result, expected);
 }
 
 TEST(Problem0002, Example2) {
@@ -130,7 +129,7 @@ TEST(Problem0002, Example2) {
 
     auto* result = solution.addTwoNumbers(l1, l2);
 
-    EXPECT_EQ_LINKED_LIST(result, expected);
+    ASSERT_EQ_LINKED_LIST(result, expected);
 }
 
 TEST(Problem0002, Example3) {
@@ -142,7 +141,7 @@ TEST(Problem0002, Example3) {
 
     auto* result = solution.addTwoNumbers(l1, l2);
 
-    EXPECT_EQ_LINKED_LIST(result, expected);
+    ASSERT_EQ_LINKED_LIST(result, expected);
 }
 
 #endif

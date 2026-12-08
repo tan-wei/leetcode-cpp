@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-02-13 11:24:19
- * Last Modified Date: 2026-09-29 14:42:05
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -71,7 +71,8 @@ TEST(Problem0001, Example1) {
     Solution solution;
 
     vector<int> nums = {2, 7, 11, 15};
-    int target = 9;
+    auto target = 9;
+
     vector<int> result = {0, 1};
 
     ASSERT_EQ(solution.twoSum(nums, target), result);
@@ -81,7 +82,8 @@ TEST(Problem0001, Example2) {
     Solution solution;
 
     vector<int> nums = {3, 2, 4};
-    int target = 6;
+    auto target = 6;
+
     vector<int> result = {1, 2};
 
     ASSERT_EQ(solution.twoSum(nums, target), result);
@@ -91,7 +93,8 @@ TEST(Problem0001, Example3) {
     Solution solution;
 
     vector<int> nums = {3, 3};
-    int target = 6;
+    auto target = 6;
+
     vector<int> result = {0, 1};
 
     ASSERT_EQ(solution.twoSum(nums, target), result);
@@ -101,7 +104,8 @@ TEST(Problem0001, AdditionalCaseInvalidInput) {
     Solution solution;
 
     vector<int> nums = {};
-    int target = 0;
+    auto target = 0;
+
     vector<int> result = {};
 
     ASSERT_EQ(solution.twoSum(nums, target), result);

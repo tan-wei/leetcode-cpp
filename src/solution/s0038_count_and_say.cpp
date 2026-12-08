@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-07 20:49:32
- * Last Modified Date: 2026-10-07 22:18:09
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -44,7 +44,9 @@
 // problem: https://leetcode.com/problems/count-and-say/
 // discuss: https://leetcode.com/problems/count-and-say/discuss/
 
+#include <cstddef>
 #include <string>
+#include <utility>
 
 using namespace std;
 
@@ -96,7 +98,7 @@ TEST(Problem0038, Example1) {
 
     auto result = "1211"s;
 
-    EXPECT_EQ(solution.countAndSay(n), result);
+    ASSERT_EQ(solution.countAndSay(n), result);
 }
 
 TEST(Problem0038, Example2) {
@@ -106,7 +108,7 @@ TEST(Problem0038, Example2) {
 
     auto result = "1"s;
 
-    EXPECT_EQ(solution.countAndSay(n), result);
+    ASSERT_EQ(solution.countAndSay(n), result);
 }
 
 TEST(Problem0038, AdditionalCaseWithSmallNumber) {
@@ -116,7 +118,7 @@ TEST(Problem0038, AdditionalCaseWithSmallNumber) {
 
     auto result = "111221"s;
 
-    EXPECT_EQ(solution.countAndSay(n), result);
+    ASSERT_EQ(solution.countAndSay(n), result);
 }
 
 #endif

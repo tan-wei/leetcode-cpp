@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-13 21:04:19
- * Last Modified Date: 2026-11-13 22:27:54
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -41,6 +41,7 @@
 // problem: https://leetcode.com/problems/sort-colors/
 // discuss: https://leetcode.com/problems/sort-colors/discuss/
 
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -115,7 +116,7 @@ TEST(Problem0075, Example1) {
 
     solution.sortColors(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, Example2) {
@@ -127,7 +128,7 @@ TEST(Problem0075, Example2) {
 
     solution.sortColors(nums);
 
-    EXPECT_EQ(nums, result);
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseAllZeros) {
@@ -138,7 +139,8 @@ TEST(Problem0075, AdditionalCaseAllZeros) {
     vector<int> result = {0, 0, 0};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseTwoThenZero) {
@@ -149,7 +151,8 @@ TEST(Problem0075, AdditionalCaseTwoThenZero) {
     vector<int> result = {0, 2};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseOneThenZero) {
@@ -160,7 +163,8 @@ TEST(Problem0075, AdditionalCaseOneThenZero) {
     vector<int> result = {0, 1};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseOneAndTwoThenZero) {
@@ -171,7 +175,8 @@ TEST(Problem0075, AdditionalCaseOneAndTwoThenZero) {
     vector<int> result = {0, 1, 2};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseMultipleOnes) {
@@ -182,7 +187,8 @@ TEST(Problem0075, AdditionalCaseMultipleOnes) {
     vector<int> result = {1, 1, 1};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseTwoThenOne) {
@@ -193,7 +199,8 @@ TEST(Problem0075, AdditionalCaseTwoThenOne) {
     vector<int> result = {1, 2};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 TEST(Problem0075, AdditionalCaseMultipleTwos) {
@@ -204,7 +211,8 @@ TEST(Problem0075, AdditionalCaseMultipleTwos) {
     vector<int> result = {2, 2, 2};
 
     solution.sortColors(nums);
-    EXPECT_EQ(nums, result);
+
+    ASSERT_EQ(nums, result);
 }
 
 #endif

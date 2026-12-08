@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-10 14:25:10
- * Last Modified Date: 2026-10-12 22:19:51
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -76,7 +76,7 @@ TEST(Problem0041, Example1) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, Example2) {
@@ -86,7 +86,7 @@ TEST(Problem0041, Example2) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, Example3) {
@@ -96,7 +96,7 @@ TEST(Problem0041, Example3) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, AdditionalCaseSingleElementOne) {
@@ -106,7 +106,7 @@ TEST(Problem0041, AdditionalCaseSingleElementOne) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, AdditionalCaseSingleElementNonOne) {
@@ -116,7 +116,7 @@ TEST(Problem0041, AdditionalCaseSingleElementNonOne) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, AdditionalCaseConsecutiveElements) {
@@ -126,7 +126,7 @@ TEST(Problem0041, AdditionalCaseConsecutiveElements) {
 
     auto result = 6;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, AdditionalCaseAllNegativeOrZero) {
@@ -136,7 +136,7 @@ TEST(Problem0041, AdditionalCaseAllNegativeOrZero) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 TEST(Problem0041, AdditionalCaseDuplicateElements) {
@@ -146,7 +146,7 @@ TEST(Problem0041, AdditionalCaseDuplicateElements) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.firstMissingPositive(nums), result);
+    ASSERT_EQ(solution.firstMissingPositive(nums), result);
 }
 
 #endif

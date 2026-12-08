@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-23 18:41:49
- * Last Modified Date: 2026-11-23 20:03:06
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -108,7 +108,7 @@ TEST(Problem0085, Example1) {
 
     auto result = 6;
 
-    EXPECT_EQ(solution.maximalRectangle(matrix), result);
+    ASSERT_EQ(solution.maximalRectangle(matrix), result);
 }
 
 TEST(Problem0085, Example2) {
@@ -118,7 +118,7 @@ TEST(Problem0085, Example2) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.maximalRectangle(matrix), result);
+    ASSERT_EQ(solution.maximalRectangle(matrix), result);
 }
 
 TEST(Problem0085, Example3) {
@@ -128,7 +128,7 @@ TEST(Problem0085, Example3) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.maximalRectangle(matrix), result);
+    ASSERT_EQ(solution.maximalRectangle(matrix), result);
 }
 
 #endif

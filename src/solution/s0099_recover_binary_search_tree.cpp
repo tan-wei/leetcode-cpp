@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-12-07 21:39:31
- * Last Modified Date: 2026-12-07 22:11:41
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -118,7 +118,7 @@ TEST(Problem0099, Example1) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
 TEST(Problem0099, Example2) {
@@ -130,20 +130,22 @@ TEST(Problem0099, Example2) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseNullRoot) {
+TEST(Problem0099, AdditionalCaseNullRoot) {
     Solution solution;
 
-    TreeNode* root = nullptr;
+    auto root = util::to_tree("[]");
+
+    auto result = util::to_tree("[]");
 
     solution.recoverTree(root);
 
-    EXPECT_EQ(root, nullptr);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseTwoNodesLeftChild) {
+TEST(Problem0099, AdditionalCaseTwoNodesLeftChild) {
     Solution solution;
 
     auto root = util::to_tree("[1,2]");
@@ -152,10 +154,10 @@ TEST(Problem0099, AdditionCaseTwoNodesLeftChild) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseTwoNodesRightChild) {
+TEST(Problem0099, AdditionalCaseTwoNodesRightChild) {
     Solution solution;
 
     auto root = util::to_tree("[2,null,1]");
@@ -164,10 +166,10 @@ TEST(Problem0099, AdditionCaseTwoNodesRightChild) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseNonAdjacentLeaves) {
+TEST(Problem0099, AdditionalCaseNonAdjacentLeaves) {
     Solution solution;
 
     auto root = util::to_tree("[2,3,1]");
@@ -176,10 +178,10 @@ TEST(Problem0099, AdditionCaseNonAdjacentLeaves) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseAdjacentInLeftSubtree) {
+TEST(Problem0099, AdditionalCaseAdjacentInLeftSubtree) {
     Solution solution;
 
     auto root = util::to_tree("[4,2,5,3,1]");
@@ -188,10 +190,10 @@ TEST(Problem0099, AdditionCaseAdjacentInLeftSubtree) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseCrossSubtreesNonAdjacent) {
+TEST(Problem0099, AdditionalCaseCrossSubtreesNonAdjacent) {
     Solution solution;
 
     auto root = util::to_tree("[4,2,6,1,7,5,3]");
@@ -200,10 +202,10 @@ TEST(Problem0099, AdditionCaseCrossSubtreesNonAdjacent) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseLeftSkewedTree) {
+TEST(Problem0099, AdditionalCaseLeftSkewedTree) {
     Solution solution;
 
     auto root = util::to_tree("[4,1,null,2,null,3]");
@@ -212,10 +214,10 @@ TEST(Problem0099, AdditionCaseLeftSkewedTree) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseRightSkewedTree) {
+TEST(Problem0099, AdditionalCaseRightSkewedTree) {
     Solution solution;
 
     auto root = util::to_tree("[1,null,3,null,2,null,4]");
@@ -224,10 +226,10 @@ TEST(Problem0099, AdditionCaseRightSkewedTree) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
-TEST(Problem0099, AdditionCaseExtremeValues) {
+TEST(Problem0099, AdditionalCaseExtremeValues) {
     Solution solution;
 
     auto root = util::to_tree("[0,2147483647,-2147483648]");
@@ -236,7 +238,7 @@ TEST(Problem0099, AdditionCaseExtremeValues) {
 
     solution.recoverTree(root);
 
-    EXPECT_EQ_TREE(root, result);
+    ASSERT_EQ_TREE(root, result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-17 19:24:36
- * Last Modified Date: 2026-09-17 22:02:23
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -33,6 +33,7 @@
 // discuss: https://leetcode.com/problems/4sum/discuss/
 
 #include <algorithm>
+#include <cstddef>
 #include <vector>
 
 using namespace std;
@@ -117,7 +118,7 @@ TEST(Problem0018, Example1) {
 
     vector<vector<int>> result = {{-2, -1, 1, 2}, {-2, 0, 0, 2}, {-1, 0, 0, 1}};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -129,7 +130,7 @@ TEST(Problem0018, Example2) {
 
     vector<vector<int>> result = {{2, 2, 2, 2}};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -142,7 +143,7 @@ TEST(Problem0018, RuntimeErrorOverFlowCase1) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -154,7 +155,7 @@ TEST(Problem0018, AdditionalCaseLessThanFourElements) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -166,7 +167,7 @@ TEST(Problem0018, AdditionalCaseAllZerosTargetZero) {
 
     vector<vector<int>> result = {{0, 0, 0, 0}};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -179,7 +180,7 @@ TEST(Problem0018, AdditionalCaseIntegerOverflowAvoidance) {
 
     vector<vector<int>> result = {};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -196,7 +197,7 @@ TEST(Problem0018, AdditionalCaseHeavyDuplicatesWithMultipleQuadruplets) {
         {-3, -1, 2, 2},
         {-1, -1, 0, 2}};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -208,7 +209,7 @@ TEST(Problem0018, TimeLimitExceededCaseLargeAllDuplicates) {
 
     vector<vector<int>> result = {{0, 0, 0, 0}};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -217,15 +218,14 @@ TEST(Problem0018, TimeLimitExceededCaseLargeWorstCaseNoQuadruplets) {
 
     vector<int> nums;
     nums.reserve(200);
-
-    for (int i = 1; i <= 200; ++i) {
+    for (auto i = 1; i <= 200; ++i) {
         nums.push_back(i);
     }
     auto target = -100;
 
     vector<vector<int>> result = {};
 
-    EXPECT_THAT(solution.fourSum(nums, target),
+    ASSERT_THAT(solution.fourSum(nums, target),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

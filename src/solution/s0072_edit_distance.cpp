@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-10 19:30:06
- * Last Modified Date: 2026-11-10 21:23:13
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -41,6 +41,7 @@
 // problem: https://leetcode.com/problems/edit-distance/
 // discuss: https://leetcode.com/problems/edit-distance/discuss/
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -103,7 +104,7 @@ TEST(Problem0072, Example1) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.minDistance(word1, word2), result);
+    ASSERT_EQ(solution.minDistance(word1, word2), result);
 }
 
 TEST(Problem0072, Example2) {
@@ -114,7 +115,7 @@ TEST(Problem0072, Example2) {
 
     auto result = 5;
 
-    EXPECT_EQ(solution.minDistance(word1, word2), result);
+    ASSERT_EQ(solution.minDistance(word1, word2), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-02 21:33:13
- * Last Modified Date: 2026-09-29 14:45:16
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -92,7 +92,7 @@ TEST(Problem0003, Example1) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.lengthOfLongestSubstring(s), result);
+    ASSERT_EQ(solution.lengthOfLongestSubstring(s), result);
 }
 
 TEST(Problem0003, Example2) {
@@ -102,7 +102,7 @@ TEST(Problem0003, Example2) {
 
     auto result = 1;
 
-    EXPECT_EQ(solution.lengthOfLongestSubstring(s), result);
+    ASSERT_EQ(solution.lengthOfLongestSubstring(s), result);
 }
 
 TEST(Problem0003, Example3) {
@@ -112,7 +112,7 @@ TEST(Problem0003, Example3) {
 
     auto result = 3;
 
-    EXPECT_EQ(solution.lengthOfLongestSubstring(s), result);
+    ASSERT_EQ(solution.lengthOfLongestSubstring(s), result);
 }
 
 TEST(Problem0003, AdditionalCaseRepeatedCharacterOutsideWindow) {
@@ -122,7 +122,7 @@ TEST(Problem0003, AdditionalCaseRepeatedCharacterOutsideWindow) {
 
     auto result = 2;
 
-    EXPECT_EQ(solution.lengthOfLongestSubstring(s), result);
+    ASSERT_EQ(solution.lengthOfLongestSubstring(s), result);
 }
 
 TEST(Problem0003, AdditionalCaseLongestAfterWindowReset) {
@@ -132,7 +132,7 @@ TEST(Problem0003, AdditionalCaseLongestAfterWindowReset) {
 
     auto result = 4;
 
-    EXPECT_EQ(solution.lengthOfLongestSubstring(s), result);
+    ASSERT_EQ(solution.lengthOfLongestSubstring(s), result);
 }
 
 #endif

@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-06 19:31:13
- * Last Modified Date: 2026-10-06 20:01:34
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -52,8 +52,7 @@
 // problem: https://leetcode.com/problems/sudoku-solver/
 // discuss: https://leetcode.com/problems/sudoku-solver/discuss/
 
-#include <array>
-#include <bitset>
+#include <cstddef>
 #include <vector>
 
 using namespace std;
@@ -154,7 +153,7 @@ TEST(Problem0037, Example1) {
 
     solution.solveSudoku(board);
 
-    EXPECT_EQ(board, result);
+    ASSERT_EQ(board, result);
 }
 
 TEST(Problem0037, AdditionalCaseAlmostComplete) {
@@ -171,7 +170,7 @@ TEST(Problem0037, AdditionalCaseAlmostComplete) {
         {'2', '8', '7', '4', '1', '9', '6', '3', '5'},
         {'3', '4', '5', '2', '8', '6', '1', '7', '.'}};
 
-    const vector<vector<char>> result = {
+    vector<vector<char>> result = {
         {'5', '3', '4', '6', '7', '8', '9', '1', '2'},
         {'6', '7', '2', '1', '9', '5', '3', '4', '8'},
         {'1', '9', '8', '3', '4', '2', '5', '6', '7'},
@@ -184,7 +183,7 @@ TEST(Problem0037, AdditionalCaseAlmostComplete) {
 
     solution.solveSudoku(board);
 
-    EXPECT_EQ(board, result);
+    ASSERT_EQ(board, result);
 }
 
 TEST(Problem0037, AdditionalCaseBacktrackingPressure) {
@@ -214,7 +213,7 @@ TEST(Problem0037, AdditionalCaseBacktrackingPressure) {
 
     solution.solveSudoku(board);
 
-    EXPECT_EQ(board, result);
+    ASSERT_EQ(board, result);
 }
 
 #endif

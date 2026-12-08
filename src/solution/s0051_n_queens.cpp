@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-20 20:03:29
- * Last Modified Date: 2026-10-20 20:13:10
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -58,7 +58,7 @@ TEST(Problem0051, Example1) {
     vector<vector<string>> result = {
         {".Q..", "...Q", "Q...", "..Q."}, {"..Q.", "Q...", "...Q", ".Q.."}};
 
-    EXPECT_THAT(solution.solveNQueens(n),
+    ASSERT_THAT(solution.solveNQueens(n),
                 ::testing::UnorderedElementsAreArray(result));
 }
 
@@ -70,7 +70,7 @@ TEST(Problem0051, Example2) {
 
     vector<vector<string>> result = {{"Q"}};
 
-    EXPECT_THAT(solution.solveNQueens(n),
+    ASSERT_THAT(solution.solveNQueens(n),
                 ::testing::UnorderedElementsAreArray(result));
 }
 

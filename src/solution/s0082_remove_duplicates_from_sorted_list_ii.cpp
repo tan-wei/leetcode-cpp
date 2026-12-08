@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-11-20 21:11:13
- * Last Modified Date: 2026-11-20 21:39:26
+ * Last Modified Date: 2026-12-08 13:19:38
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -31,8 +31,6 @@
 // problem: https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/
 // discuss:
 // https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/discuss/
-
-#include <list>
 
 // Utility headers
 #include "../util/linked_list.h"
@@ -120,7 +118,7 @@ TEST(Problem0082, Example1) {
 
     auto result = util::to_linked_list("[1,2,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, Example2) {
@@ -130,88 +128,97 @@ TEST(Problem0082, Example2) {
 
     auto result = util::to_linked_list("[2,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseEmptyList) {
     Solution solution;
 
     auto head = util::to_linked_list("[]");
+
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseSingleNode) {
     Solution solution;
 
     auto head = util::to_linked_list("[5]");
+
     auto result = util::to_linked_list("[5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseAllDuplicate) {
     Solution solution;
 
     auto head = util::to_linked_list("[2,2,2]");
+
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseDuplicateAtTail) {
     Solution solution;
 
     auto head = util::to_linked_list("[1,2,4,4]");
+
     auto result = util::to_linked_list("[1,2]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseTwoSeparateDuplicateGroup) {
     Solution solution;
 
     auto head = util::to_linked_list("[1,1,2,3,3]");
+
     auto result = util::to_linked_list("[2]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseTwoSameNode) {
     Solution solution;
 
     auto head = util::to_linked_list("[3,3]");
+
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseTwoDiffNode) {
     Solution solution;
 
     auto head = util::to_linked_list("[3,4]");
+
     auto result = util::to_linked_list("[3,4]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseNegativeValue) {
     Solution solution;
 
     auto head = util::to_linked_list("[-3,-3,-2,-1,-1,0]");
+
     auto result = util::to_linked_list("[-2,0]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 TEST(Problem0082, AdditionalCaseConsecutiveDuplicateBlock) {
     Solution solution;
 
     auto head = util::to_linked_list("[1,1,2,2,3]");
+
     auto result = util::to_linked_list("[3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.deleteDuplicates(head), result);
 }
 
 #endif

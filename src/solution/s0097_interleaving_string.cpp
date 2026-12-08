@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-12-05 12:15:03
- * Last Modified Date: 2026-12-05 21:11:41
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -130,7 +130,7 @@ TEST(Problem0097, Example1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, Example2) {
@@ -142,7 +142,7 @@ TEST(Problem0097, Example2) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, Example3) {
@@ -154,7 +154,7 @@ TEST(Problem0097, Example3) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseS1EmptyOnlyS2) {
@@ -166,7 +166,7 @@ TEST(Problem0097, AdditionalCaseS1EmptyOnlyS2) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseS2EmptyOnlyS1) {
@@ -178,7 +178,7 @@ TEST(Problem0097, AdditionalCaseS2EmptyOnlyS1) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseLengthMismatch) {
@@ -190,7 +190,7 @@ TEST(Problem0097, AdditionalCaseLengthMismatch) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseSimpleAlternatingTrue) {
@@ -202,7 +202,7 @@ TEST(Problem0097, AdditionalCaseSimpleAlternatingTrue) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseSimpleAlternatingFalse) {
@@ -214,7 +214,7 @@ TEST(Problem0097, AdditionalCaseSimpleAlternatingFalse) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseSameCharBranchChoice) {
@@ -226,7 +226,7 @@ TEST(Problem0097, AdditionalCaseSameCharBranchChoice) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseOneCharEachMatch) {
@@ -238,7 +238,7 @@ TEST(Problem0097, AdditionalCaseOneCharEachMatch) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseOneCharEachMismatch) {
@@ -250,7 +250,7 @@ TEST(Problem0097, AdditionalCaseOneCharEachMismatch) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseLeadingConflictSameCharButWrongPath) {
@@ -262,7 +262,7 @@ TEST(Problem0097, AdditionalCaseLeadingConflictSameCharButWrongPath) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseDualMatchPickSecondPath) {
@@ -274,7 +274,7 @@ TEST(Problem0097, AdditionalCaseDualMatchPickSecondPath) {
 
     auto result = true;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseDualMatchNoValidPath) {
@@ -286,7 +286,7 @@ TEST(Problem0097, AdditionalCaseDualMatchNoValidPath) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 TEST(Problem0097, AdditionalCaseLengthOkButCharMismatch) {
@@ -298,7 +298,7 @@ TEST(Problem0097, AdditionalCaseLengthOkButCharMismatch) {
 
     auto result = false;
 
-    EXPECT_EQ(solution.isInterleave(s1, s2, s3), result);
+    ASSERT_EQ(solution.isInterleave(s1, s2, s3), result);
 }
 
 #endif

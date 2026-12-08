@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-23 21:44:29
- * Last Modified Date: 2026-09-23 22:11:18
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -113,7 +113,7 @@ TEST(Problem0024, Example1) {
 
     auto result = util::to_linked_list("[2,1,4,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.swapPairs(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.swapPairs(head), result);
 }
 
 TEST(Problem0024, Example2) {
@@ -123,7 +123,7 @@ TEST(Problem0024, Example2) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.swapPairs(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.swapPairs(head), result);
 }
 
 TEST(Problem0024, Example3) {
@@ -133,7 +133,7 @@ TEST(Problem0024, Example3) {
 
     auto result = util::to_linked_list("[1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.swapPairs(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.swapPairs(head), result);
 }
 
 TEST(Problem0024, Example4) {
@@ -143,7 +143,7 @@ TEST(Problem0024, Example4) {
 
     auto result = util::to_linked_list("[2,1,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.swapPairs(head), result);
+    ASSERT_EQ_LINKED_LIST(solution.swapPairs(head), result);
 }
 
 #endif

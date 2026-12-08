@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-24 19:39:22
- * Last Modified Date: 2026-09-24 21:55:20
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -129,7 +129,7 @@ TEST(Problem0025, Example1) {
 
     auto result = util::to_linked_list("[2,1,4,3,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, Example2) {
@@ -140,7 +140,7 @@ TEST(Problem0025, Example2) {
 
     auto result = util::to_linked_list("[3,2,1,4,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseSpecialOneGroup) {
@@ -151,7 +151,7 @@ TEST(Problem0025, AdditionalCaseSpecialOneGroup) {
 
     auto result = util::to_linked_list("[1,2,3,4,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseEmptyList) {
@@ -162,7 +162,7 @@ TEST(Problem0025, AdditionalCaseEmptyList) {
 
     auto result = util::to_linked_list("[]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseSpecialAllGroup) {
@@ -173,7 +173,7 @@ TEST(Problem0025, AdditionalCaseSpecialAllGroup) {
 
     auto result = util::to_linked_list("[5,4,3,2,1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseExactMultipleK) {
@@ -184,7 +184,7 @@ TEST(Problem0025, AdditionalCaseExactMultipleK) {
 
     auto result = util::to_linked_list("[2,1,4,3]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseSingleNode) {
@@ -195,7 +195,7 @@ TEST(Problem0025, AdditionalCaseSingleNode) {
 
     auto result = util::to_linked_list("[1]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseLargeKWithRemainingNodes) {
@@ -206,7 +206,7 @@ TEST(Problem0025, AdditionalCaseLargeKWithRemainingNodes) {
 
     auto result = util::to_linked_list("[4,3,2,1,5]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 TEST(Problem0025, AdditionalCaseMultipleFullGroups) {
@@ -217,7 +217,7 @@ TEST(Problem0025, AdditionalCaseMultipleFullGroups) {
 
     auto result = util::to_linked_list("[3,2,1,6,5,4]");
 
-    EXPECT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
+    ASSERT_EQ_LINKED_LIST(solution.reverseKGroup(head, k), result);
 }
 
 #endif

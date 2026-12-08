@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-10-26 18:56:48
- * Last Modified Date: 2026-10-27 09:22:04
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -94,7 +94,7 @@ TEST(Problem0057, Example1) {
 
     vector<vector<int>> result = {{1, 5}, {6, 9}};
 
-    EXPECT_EQ(solution.insert(intervals, newInterval), result);
+    ASSERT_EQ(solution.insert(intervals, newInterval), result);
 }
 
 TEST(Problem0057, Example2) {
@@ -105,7 +105,7 @@ TEST(Problem0057, Example2) {
 
     vector<vector<int>> result = {{1, 2}, {3, 10}, {12, 16}};
 
-    EXPECT_EQ(solution.insert(intervals, newInterval), result);
+    ASSERT_EQ(solution.insert(intervals, newInterval), result);
 }
 
 TEST(Problem0057, AdditionalCaseEmptyIntervals) {
@@ -116,7 +116,7 @@ TEST(Problem0057, AdditionalCaseEmptyIntervals) {
 
     vector<vector<int>> result = {{5, 7}};
 
-    EXPECT_EQ(solution.insert(intervals, newInterval), result);
+    ASSERT_EQ(solution.insert(intervals, newInterval), result);
 }
 
 TEST(Problem0057, AdditionalCaseInsertAtBeginning) {
@@ -127,7 +127,7 @@ TEST(Problem0057, AdditionalCaseInsertAtBeginning) {
 
     vector<vector<int>> result = {{0, 1}, {2, 5}};
 
-    EXPECT_EQ(solution.insert(intervals, newInterval), result);
+    ASSERT_EQ(solution.insert(intervals, newInterval), result);
 }
 
 TEST(Problem0057, AdditionalCaseInsertAtEnd) {
@@ -138,7 +138,7 @@ TEST(Problem0057, AdditionalCaseInsertAtEnd) {
 
     vector<vector<int>> result = {{1, 2}, {3, 5}};
 
-    EXPECT_EQ(solution.insert(intervals, newInterval), result);
+    ASSERT_EQ(solution.insert(intervals, newInterval), result);
 }
 
 TEST(Problem0057, AdditionalCaseCoverAll) {
@@ -149,7 +149,7 @@ TEST(Problem0057, AdditionalCaseCoverAll) {
 
     vector<vector<int>> result = {{0, 10}};
 
-    EXPECT_EQ(solution.insert(intervals, newInterval), result);
+    ASSERT_EQ(solution.insert(intervals, newInterval), result);
 }
 
 #endif

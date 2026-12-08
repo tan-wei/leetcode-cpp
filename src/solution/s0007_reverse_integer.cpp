@@ -3,7 +3,7 @@
  * Project           : leetcode-cpp
  * Author            : Wei Tan <tanwei.winterreise@gmail.com>
  * Date              : 2026-09-06 12:35:52
- * Last Modified Date: 2026-09-06 19:14:43
+ * Last Modified Date: 2026-12-08 13:02:26
  * Last Modified By  : Wei Tan <tanwei.winterreise@gmail.com>
  */
 
@@ -80,8 +80,8 @@ TEST(Problem0007, Example1) {
 
     auto result = 321;
 
-    EXPECT_EQ(solution.reverse(x), result);
-    EXPECT_EQ(solution.reverse2(x), result);
+    ASSERT_EQ(solution.reverse(x), result);
+    ASSERT_EQ(solution.reverse2(x), result);
 }
 
 TEST(Problem0007, Example2) {
@@ -91,8 +91,8 @@ TEST(Problem0007, Example2) {
 
     auto result = -321;
 
-    EXPECT_EQ(solution.reverse(x), result);
-    EXPECT_EQ(solution.reverse2(x), result);
+    ASSERT_EQ(solution.reverse(x), result);
+    ASSERT_EQ(solution.reverse2(x), result);
 }
 
 TEST(Problem0007, Example3) {
@@ -102,22 +102,22 @@ TEST(Problem0007, Example3) {
 
     auto result = 21;
 
-    EXPECT_EQ(solution.reverse(x), result);
-    EXPECT_EQ(solution.reverse2(x), result);
+    ASSERT_EQ(solution.reverse(x), result);
+    ASSERT_EQ(solution.reverse2(x), result);
 }
 
-TEST(Problem0007, EdgeCase1) {
+TEST(Problem0007, AdditionalCaseZero) {
     Solution solution;
 
     auto x = 0;
 
     auto result = 0;
 
-    EXPECT_EQ(solution.reverse(x), result);
-    EXPECT_EQ(solution.reverse2(x), result);
+    ASSERT_EQ(solution.reverse(x), result);
+    ASSERT_EQ(solution.reverse2(x), result);
 }
 
-TEST(Problem0007, EdgeCase2) {
+TEST(Problem0007, AdditionalCasePositiveOverflow) {
     Solution solution;
 
     auto x = 1'563'847'412; // 2'147'483'647 is the max int, 2'147'483'651
@@ -125,11 +125,11 @@ TEST(Problem0007, EdgeCase2) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.reverse(x), result);
-    EXPECT_EQ(solution.reverse2(x), result);
+    ASSERT_EQ(solution.reverse(x), result);
+    ASSERT_EQ(solution.reverse2(x), result);
 }
 
-TEST(Problem0007, EdgeCase3) {
+TEST(Problem0007, AdditionalCaseNegativeOverflow) {
     Solution solution;
 
     auto x = -1'563'847'412; // -2'147'483'647 is the min int, -2'147'483'651
@@ -137,8 +137,8 @@ TEST(Problem0007, EdgeCase3) {
 
     auto result = 0;
 
-    EXPECT_EQ(solution.reverse(x), result);
-    EXPECT_EQ(solution.reverse2(x), result);
+    ASSERT_EQ(solution.reverse(x), result);
+    ASSERT_EQ(solution.reverse2(x), result);
 }
 
 #endif
