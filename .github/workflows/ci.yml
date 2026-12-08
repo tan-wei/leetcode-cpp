@@ -256,12 +256,15 @@ jobs:
               cxx: cl,
               profiles: '-pr:h conan/msvc195-md'
             }
-          # - {
-          #     name: 'Windows Clang',
-          #     cc: clang-cl,
-          #     cxx: clang-cl,
-          #     profiles: '-pr:h conan/clang20'
-          #   }
+          # Use the msvc195-md Conan profile with clang-cl so Conan recipes such
+          # as libcurl take their CMake + MSVC-ABI path instead of falling back
+          # to MSYS2/Autotools, while CMakeToolchain still drives clang-cl.
+          - {
+              name: 'Windows Clang',
+              cc: clang-cl,
+              cxx: clang-cl,
+              profiles: '-pr:h conan/msvc195-md'
+            }
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -280,6 +283,46 @@ jobs:
           choco install opencppcoverage
           uv sync
           uv run conan profile detect
+
+      - name: Setup Clang
+        if: matrix.config.cc == 'clang-cl'
+        run: |
+          $candidates = @()
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (Test-Path $vswhere) {
+            $vsPath = & $vswhere -latest -products * -property installationPath
+            if ($vsPath) {
+              $candidates += (Join-Path $vsPath "VC\Tools\Llvm\x64\bin\clang-cl.exe")
+            }
+          }
+          $candidates += "${env:ProgramFiles}\LLVM\bin\clang-cl.exe"
+          $inPath = Get-Command clang-cl -ErrorAction SilentlyContinue
+          if ($inPath) {
+            $candidates += $inPath.Source
+          }
+
+          $selectedBin = $null
+          foreach ($exe in ($candidates | Select-Object -Unique)) {
+            if ($exe -and (Test-Path $exe)) {
+              $verLine = (& $exe --version | Select-Object -First 1)
+              if ($verLine -match 'clang version (\d+)' -and [int]$Matches[1] -ge 22) {
+                $selectedBin = Split-Path $exe -Parent
+                break
+              }
+            }
+          }
+
+          if (-not $selectedBin) {
+            choco upgrade llvm -y
+            $llvmExe = "${env:ProgramFiles}\LLVM\bin\clang-cl.exe"
+            if (!(Test-Path $llvmExe)) {
+              throw "clang-cl not found after installing LLVM"
+            }
+            $selectedBin = Split-Path $llvmExe -Parent
+          }
+
+          Add-Content -Path $env:GITHUB_PATH -Value $selectedBin
+          & (Join-Path $selectedBin "clang-cl.exe") --version
 
       - name: Cache Conan packages
         uses: actions/cache@v6
