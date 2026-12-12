@@ -21,6 +21,7 @@ jobs:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
     runs-on: ubuntu-26.04
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
@@ -96,10 +97,8 @@ jobs:
           -D ENABLE_UBSAN:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_LSAN:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_CPPCHECK:BOOL=TRUE
-          -D CMAKE_CXX_CPPCHECK:STRING="cppcheck -v --enable=all --check-level=exhaustive --inline-suppr --error-exitcode=42 --suppress=missingIncludeSystem --suppress=unmatchedSuppression --suppressions-list=${{ github.workspace }}/cppcheck.suppressions"
           -D ENABLE_CLANG_TIDY:BOOL=${{ contains(matrix.config.cc, 'clang') }}
-          -D ENABLE_HARDENINGS:BOOL=TRUE
-          -D ENABLE_FORTIFY_SOURCE:BOOL=${{ matrix.build.type != 'Debug' }}
+          -D ENABLE_HARDENINGS:BOOL=${{ matrix.build.type != 'Debug' }}
 
       - name: Build
         if: matrix.build.type != 'Debug'
@@ -118,10 +117,8 @@ jobs:
             -D ENABLE_UBSAN:BOOL=FALSE \
             -D ENABLE_LSAN:BOOL=FALSE \
             -D ENABLE_CPPCHECK:BOOL=TRUE \
-            -D CMAKE_CXX_CPPCHECK:STRING="cppcheck -v --enable=all --check-level=exhaustive --inline-suppr --error-exitcode=42 --suppress=missingIncludeSystem --suppress=unmatchedSuppression --suppressions-list=${{ github.workspace }}/cppcheck.suppressions" \
             -D ENABLE_CLANG_TIDY:BOOL=${{ contains(matrix.config.cc, 'clang') }} \
-            -D ENABLE_HARDENINGS:BOOL=TRUE \
-            -D ENABLE_FORTIFY_SOURCE:BOOL=FALSE
+            -D ENABLE_HARDENINGS:BOOL=FALSE
           uv run cmake --build --preset ${{ matrix.build.preset }}
           uv run ctest --preset ${{ matrix.build.preset }}
           mkdir -p coverage
@@ -138,6 +135,7 @@ jobs:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
     runs-on: xcode-27
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
@@ -200,8 +198,7 @@ jobs:
           -D ENABLE_ASAN:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_UBSAN:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_LSAN:BOOL=${{ matrix.build.type == 'Debug' }}
-          -D ENABLE_HARDENINGS:BOOL=TRUE
-          -D ENABLE_FORTIFY_SOURCE:BOOL=${{ matrix.build.type != 'Debug' }}
+          -D ENABLE_HARDENINGS:BOOL=${{ matrix.build.type != 'Debug' }}
 
       - name: Build
         if: matrix.build.type != 'Debug'
@@ -219,8 +216,7 @@ jobs:
             -D ENABLE_ASAN:BOOL=FALSE \
             -D ENABLE_UBSAN:BOOL=FALSE \
             -D ENABLE_LSAN:BOOL=FALSE \
-            -D ENABLE_HARDENINGS:BOOL=TRUE \
-            -D ENABLE_FORTIFY_SOURCE:BOOL=FALSE
+            -D ENABLE_HARDENINGS:BOOL=FALSE
           uv run cmake --build --preset ${{ matrix.build.preset }}
           uv run ctest --preset ${{ matrix.build.preset }}
           mkdir -p coverage
@@ -239,6 +235,7 @@ jobs:
     env:
       GTEST_DISCOVERY_TIMEOUT: 60
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
@@ -350,7 +347,7 @@ jobs:
           uv run cmake --preset ${{ matrix.build.preset }}
           -D ENABLE_COVERAGE:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_ASAN:BOOL=${{ matrix.build.type == 'Debug' && matrix.config.cc == 'cl' }}
-          -D ENABLE_HARDENINGS:BOOL=TRUE
+          -D ENABLE_HARDENINGS:BOOL=${{ matrix.build.type != 'Debug' }}
 
       - name: Build
         if: matrix.build.type != 'Debug'
@@ -369,7 +366,7 @@ jobs:
           uv run cmake --preset ${{ matrix.build.preset }} `
             -D ENABLE_COVERAGE:BOOL=TRUE `
             -D ENABLE_ASAN:BOOL=FALSE `
-            -D ENABLE_HARDENINGS:BOOL=TRUE
+            -D ENABLE_HARDENINGS:BOOL=FALSE
           uv run cmake --build --preset ${{ matrix.build.preset }}
           New-Item -ItemType Directory -Force coverage | Out-Null
           $openCppCoverage = "${env:ProgramFiles}\OpenCppCoverage\OpenCppCoverage.exe"
@@ -387,6 +384,7 @@ jobs:
     name: CodeQL
     runs-on: ubuntu-26.04
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
