@@ -193,7 +193,7 @@ coverage-report id="":
     mkdir -p "$report_dir"
     if [ "${OS:-}" = "Windows_NT" ]; then
         if ! command -v OpenCppCoverage >/dev/null 2>&1; then echo "OpenCppCoverage not found; install it to collect MSVC coverage"; exit 2; fi
-        OpenCppCoverage --export_type "cobertura:$report_dir/cobertura.xml" "${source_args[@]}" --cover_children -- "${test_command[@]}"
+        OpenCppCoverage --export_type "cobertura:$report_dir/cobertura.xml" ${source_args[@]+"${source_args[@]}"} --cover_children -- "${test_command[@]}"
     else
         selected_gcov='{{ gcov }}'
         if [ "$selected_gcov" = "auto" ] || [ -z "$selected_gcov" ]; then
@@ -202,7 +202,7 @@ coverage-report id="":
             else selected_gcov="gcov"; fi
         fi
         "${test_command[@]}"
-        uv run gcovr --gcov-executable "$selected_gcov" "${coverage_args[@]}"
+        uv run gcovr --gcov-executable "$selected_gcov" ${coverage_args[@]+"${coverage_args[@]}"}
     fi
 
 # Format C/C++ sources under src/ using clang-format
