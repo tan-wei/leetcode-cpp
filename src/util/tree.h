@@ -15,7 +15,7 @@ struct TreeNode {
     TreeNode* left;
     TreeNode* right;
 
-    TreeNode(int x)
+    explicit TreeNode(int x)
         : val(x)
         , left(nullptr)
         , right(nullptr) {}

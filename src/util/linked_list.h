@@ -18,7 +18,7 @@ struct ListNode {
         : val(0)
         , next(nullptr) {}
 
-    ListNode(int x)
+    explicit ListNode(int x)
         : val(x)
         , next(nullptr) {}
 
