@@ -61,7 +61,6 @@ configure:
       -D CACHE_OPTION={{ cache_option }} \
       -D ENABLE_COVERAGE={{ enable_coverage }} \
       -D ENABLE_HARDENINGS=OFF \
-      -D ENABLE_FORTIFY_SOURCE=OFF \
       -D ENABLE_ASAN=OFF \
       -D ENABLE_LSAN=OFF \
       -D ENABLE_UBSAN=OFF \
