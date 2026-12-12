@@ -38,11 +38,11 @@ repos:
       - id: clang-format
         exclude: \.(js|json|java|m|proto|vert|frag|glsl|ispc|ipp|ih)$
   - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
-    rev: v9.22.0
+    rev: v9.27.0
     hooks:
       - id: commitlint
         stages: [commit-msg]
-        additional_dependencies: ['@commitlint/config-conventional']
+        additional_dependencies: ['@commitlint/config-conventional@^21.2.2']
   - repo: https://github.com/asottile/pyupgrade
     rev: v3.20.0
     hooks:
