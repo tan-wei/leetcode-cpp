@@ -126,7 +126,7 @@ static std::string insert_return_in_code(const std::string& ret_type,
         out = std::regex_replace(out, re, "{\n        return nullptr;\n    }");
     } else if (ret_type == "ListNode[]") {
         out = std::regex_replace(out, re, "{\n        return {};\n    }");
-    } else if (ret_type == "TreeNode") {
+    } else if (ret_type == "TreeNode" || ret_type == "Node") {
         out = std::regex_replace(out, re, "{\n        return nullptr;\n    }");
     } else if (ret_type == "boolean") {
         out = std::regex_replace(out, re, "{\n        return false;\n    }");
@@ -156,15 +156,28 @@ static std::string insert_return_in_code(const std::string& ret_type,
     return out;
 }
 
+static bool has_next_tree_node(const std::string& code) {
+    static const std::regex re_left(R"(\bNode\s*\*\s*left\b)");
+    static const std::regex re_right(R"(\bNode\s*\*\s*right\b)");
+    static const std::regex re_next(R"(\bNode\s*\*\s*next\b)");
+    return std::regex_search(code, re_left) &&
+           std::regex_search(code, re_right) &&
+           std::regex_search(code, re_next);
+}
+
 static std::string parse_extra_use(const std::string& code) {
     std::string extra;
     bool has_list = code.find("ListNode") != std::string::npos;
+    bool has_node = has_next_tree_node(code);
     bool has_tree = code.find("TreeNode") != std::string::npos;
-    if (has_list || has_tree) {
+    if (has_list || has_node || has_tree) {
         extra += "// Utility headers\n";
     }
     if (has_list) {
         extra += "#include \"../util/linked_list.h\"\n";
+    }
+    if (has_node) {
+        extra += "#include \"../util/node.h\"\n";
     }
     if (has_tree) {
         extra += "#include \"../util/tree.h\"\n";
@@ -180,6 +193,9 @@ static std::string parse_extra_using(const std::string& code) {
     if (code.find("ListNode") != std::string::npos) {
         extra += "using util::ListNode;\n";
     }
+    if (has_next_tree_node(code)) {
+        extra += "using util::Node;\n";
+    }
     if (code.find("TreeNode") != std::string::npos) {
         extra += "using util::TreeNode;\n";
     }
@@ -189,12 +205,16 @@ static std::string parse_extra_using(const std::string& code) {
 static std::string parse_gtest_extra(const std::string& code) {
     std::string extra;
     bool has_list = code.find("ListNode") != std::string::npos;
+    bool has_node = has_next_tree_node(code);
     bool has_tree = code.find("TreeNode") != std::string::npos;
-    if (has_list || has_tree) {
+    if (has_list || has_node || has_tree) {
         extra += "// gtest utility headers\n";
     }
     if (has_list) {
         extra += "#include \"../util/linked_list_gtest.h\"\n";
+    }
+    if (has_node) {
+        extra += "#include \"../util/node_gtest.h\"\n";
     }
     if (has_tree) {
         extra += "#include \"../util/tree_gtest.h\"\n";
