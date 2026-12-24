@@ -67,7 +67,7 @@ public:
     }
 
 private:
-    int numDistinct(string s, string t, int i, int j,
+    int numDistinct(const string& s, const string& t, int i, int j,
                     vector<vector<int>>& notebook) {
         if (j == t.length()) {
             // found
