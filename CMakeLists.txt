@@ -28,7 +28,9 @@ add_library(options INTERFACE)
 target_compile_features(options INTERFACE cxx_std_23)
 enable_sanitizers(options)
 enable_hardenings(options)
-enable_coverage(options)
+
+add_library(coverage INTERFACE)
+enable_coverage(coverage)
 
 # Top-level executable (from CMakeLists-ref.txt)
 add_executable(leetcode_cpp src/main.cpp src/fetcher.cpp)
@@ -105,7 +107,7 @@ if(NOT CMAKE_CROSSCOMPILING AND BUILD_TESTING)
       target_compile_definitions(${solution_target} PRIVATE ENABLE_GTEST=1)
       target_link_libraries(
         ${solution_target}
-        PRIVATE GTest::gmock_main CURL::libcurl options
+        PRIVATE GTest::gmock_main CURL::libcurl options coverage
       )
       # Register every GoogleTest case as its own CTest test. PRE_TEST defers
       # discovery to test time, so `cmake --build` stays free of extra process

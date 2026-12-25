@@ -81,10 +81,13 @@ test id="":
     #!/usr/bin/env bash
     set -euo pipefail
     if [ -z {{ quote(id) }} ]; then
+        if [ -d "build/{{ build_type }}" ]; then find "build/{{ build_type }}" -type f -name '*.gcda' -delete; fi
         uv run ctest --preset {{ preset }}
     else
         number=$(just _solution-id {{ quote(id) }})
         just build_type={{ build_type }} preset={{ preset }} build "$number"
+        target_dir="build/{{ build_type }}/CMakeFiles/leetcode_test_s${number}.dir"
+        if [ -d "$target_dir" ]; then find "$target_dir" -type f -name '*.gcda' -delete; fi
         binary="./build/{{ build_type }}/leetcode_test_s${number}"
         if [ -f "${binary}.exe" ]; then binary="${binary}.exe"; fi
         uv run "$binary"
@@ -147,7 +150,8 @@ solve id:
 # Cleaning targets
 # - `clean-setup`: remove setup artifacts (virtualenv, pre-commit hooks)
 # - `clean-build`: remove build artifacts
-# - `clean-all`: remove both setup and build artifacts
+# - `clean-coverage`: remove coverage runtime data (*.gcda, etc.) and reports
+# - `clean-all`: remove setup, build, and coverage artifacts
 
 # Keep `clean` as an alias to `clean-build` for backwards compatibility.
 clean-setup:
@@ -160,7 +164,13 @@ clean-build:
     # remove CMake-generated files in project root if present
     rm -f CMakeCache.txt cmake_install.cmake compile_commands.json CMakeUserPresets.json CMakeSettings.json || true
 
-clean-all: clean-setup clean-build
+clean-coverage:
+    # Remove stale coverage runtime data and generated coverage reports
+    if [ -d build ]; then find build -type f \( -name '*.gcda' -o -name '*.gcov' -o -name '*.profraw' -o -name '*.profdata' \) -delete; fi
+    rm -rf coverage/
+    rm -f ./*.gcov
+
+clean-all: clean-setup clean-build clean-coverage
 
 clean: clean-build
 
@@ -201,6 +211,11 @@ coverage-report id="":
             elif [[ "{{ CXX }}" == *clang* ]] && command -v llvm-cov >/dev/null 2>&1; then selected_gcov="llvm-cov gcov"
             else selected_gcov="gcov"; fi
         fi
+        gcda_dir="build/{{ build_type }}"
+        if [ -n {{ quote(id) }} ]; then
+            gcda_dir="build/{{ build_type }}/CMakeFiles/leetcode_test_s${number}.dir"
+        fi
+        if [ -d "$gcda_dir" ]; then find "$gcda_dir" -type f -name '*.gcda' -delete; fi
         "${test_command[@]}"
         uv run gcovr --gcov-executable "$selected_gcov" ${coverage_args[@]+"${coverage_args[@]}"}
     fi
