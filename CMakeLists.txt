@@ -109,13 +109,13 @@ if(NOT CMAKE_CROSSCOMPILING AND BUILD_TESTING)
         ${solution_target}
         PRIVATE GTest::gmock_main CURL::libcurl options coverage
       )
-      # Register every GoogleTest case as its own CTest test. PRE_TEST defers
-      # discovery to test time, so `cmake --build` stays free of extra process
-      # launches.
+      # Register every GoogleTest case as its own CTest test. POST_BUILD runs
+      # discovery in parallel right after each rebuilt target links, keeping
+      # `ctest --show-only` (used by neotest-ctest) instant.
       gtest_discover_tests(
         ${solution_target}
         DISCOVERY_TIMEOUT "${gtest_discovery_timeout}"
-        DISCOVERY_MODE PRE_TEST
+        DISCOVERY_MODE POST_BUILD
       )
     endforeach()
   else()
