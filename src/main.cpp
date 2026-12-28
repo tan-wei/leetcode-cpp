@@ -13,6 +13,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <iterator>
 #include <regex>
 #include <set>
 #include <sstream>
@@ -297,6 +298,65 @@ static std::string parse_std_headers(const std::string& code) {
     return oss.str();
 }
 
+static std::vector<std::string> wrap_desc_line(const std::string& line,
+                                               size_t max_width) {
+    if (line.size() <= max_width) {
+        return {line};
+    }
+
+    size_t indent_len = 0;
+    while (indent_len < line.size() && line[indent_len] == ' ') {
+        ++indent_len;
+    }
+    std::string indent = line.substr(0, indent_len);
+    size_t pos = indent_len;
+
+    std::vector<std::string> wrapped;
+    while (pos < line.size()) {
+        while (pos < line.size() && line[pos] == ' ') {
+            ++pos;
+        }
+        if (pos >= line.size()) {
+            break;
+        }
+
+        size_t avail =
+            (max_width > indent.size()) ? (max_width - indent.size()) : 1;
+        if (line.size() - pos <= avail) {
+            wrapped.push_back(indent + line.substr(pos));
+            break;
+        }
+
+        size_t break_pos = line.rfind(' ', pos + avail);
+        if (break_pos == std::string::npos || break_pos <= pos) {
+            // Single token longer than avail: break at next space after it
+            break_pos = line.find(' ', pos + avail);
+            if (break_pos == std::string::npos) {
+                wrapped.push_back(indent + line.substr(pos));
+                break;
+            }
+        }
+
+        size_t end = break_pos;
+        while (end > pos && line[end - 1] == ' ') {
+            --end;
+        }
+        wrapped.push_back(indent + line.substr(pos, end - pos));
+        pos = break_pos + 1;
+    }
+
+    if (wrapped.empty()) {
+        wrapped.push_back("");
+    }
+    return wrapped;
+}
+
+static bool is_desc_section_heading(const std::string& line) {
+    static const std::regex re_heading(
+        R"(^(Example\s+\d+:|Constraints:|Follow[- ]up:))");
+    return std::regex_search(line, re_heading);
+}
+
 static std::string build_desc(const std::string& content) {
     // Remove HTML tags (with or without attributes) — handles <tag>, </tag>,
     // <tag attr="...">, <tag />
@@ -331,23 +391,71 @@ static std::string build_desc(const std::string& content) {
         }
     }
 
-    // Collapse multiple newlines and format as comment lines
+    // Normalize line endings and expand tabs to 4 spaces
     {
-        size_t p = 0;
-        while ((p = s.find("\n\n", p)) != std::string::npos) {
-            s.replace(p, 2, "\n");
+        std::string normalized;
+        normalized.reserve(s.size());
+        for (size_t i = 0; i < s.size(); ++i) {
+            char c = s[i];
+            if (c == '\r') {
+                if (i + 1 < s.size() && s[i + 1] == '\n') {
+                    ++i;
+                }
+                normalized.push_back('\n');
+            } else if (c == '\t') {
+                normalized.append("    ");
+            } else {
+                normalized.push_back(c);
+            }
+        }
+        s = std::move(normalized);
+    }
+
+    // Split into lines, trim trailing whitespace, preserve single blank lines,
+    // and wrap each line independently to 80 columns (" * " prefix = 3 chars)
+    // without merging adjacent lines.
+    constexpr size_t kMaxContentWidth = 77;
+    std::vector<std::string> formatted_lines;
+    std::istringstream iss(s);
+    std::string raw_line;
+    while (std::getline(iss, raw_line)) {
+        while (!raw_line.empty() &&
+               (raw_line.back() == ' ' || raw_line.back() == '\t')) {
+            raw_line.pop_back();
+        }
+        if (raw_line.empty()) {
+            if (!formatted_lines.empty() && !formatted_lines.back().empty()) {
+                formatted_lines.emplace_back();
+            }
+            continue;
+        }
+        if (!formatted_lines.empty() &&
+            !formatted_lines.back().empty() &&
+            is_desc_section_heading(raw_line)) {
+            formatted_lines.emplace_back();
+        }
+        auto wrapped = wrap_desc_line(raw_line, kMaxContentWidth);
+        formatted_lines.insert(
+            formatted_lines.end(), std::make_move_iterator(wrapped.begin()),
+            std::make_move_iterator(wrapped.end()));
+    }
+    while (!formatted_lines.empty() && formatted_lines.back().empty()) {
+        formatted_lines.pop_back();
+    }
+
+    std::ostringstream oss;
+    for (size_t i = 0; i < formatted_lines.size(); ++i) {
+        if (i > 0) {
+            if (formatted_lines[i].empty()) {
+                oss << "\n *";
+            } else {
+                oss << "\n * " << formatted_lines[i];
+            }
+        } else {
+            oss << formatted_lines[i];
         }
     }
-    {
-        std::string needle = "\n";
-        std::string repl = "\n * ";
-        size_t pos = 0;
-        while ((pos = s.find(needle, pos)) != std::string::npos) {
-            s.replace(pos, needle.size(), repl);
-            pos += repl.size();
-        }
-    }
-    return s;
+    return oss.str();
 }
 
 static std::string trim_copy(const std::string& s) {

@@ -138,7 +138,7 @@ RawStringFormats:
       - 'PARSE_TEXT_PROTO'
     BasedOnStyle: google
 ReferenceAlignment: Left
-ReflowComments: true
+ReflowComments: Never
 RemoveBracesLLVM: false
 RemoveEmptyLinesInUnwrappedLines: true
 RemoveParentheses: ReturnStatement
