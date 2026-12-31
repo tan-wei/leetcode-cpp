@@ -130,9 +130,11 @@ cppcheck id="":
 # Run local pre-push checks, stopping at the first failure
 ci id="": (build id) (test id) (cppcheck id)
 
-# Run the compiled leetcode_cpp executable. Depends on `build` so the binary
-# is up-to-date. Override `run_binary` or `build_type` locally if needed.
-run *args: build
+# Run the compiled leetcode_cpp executable. Builds only `run_binary` so it stays
+# fast regardless of how many solution test targets exist. Override `run_binary`
+# or `build_type` locally if needed.
+run *args:
+    uv run cmake --build --preset {{ preset }} --target {{ run_binary }}
     uv run ./build/{{ build_type }}/{{ run_binary }} {{ args }} ${RUN_ARGS:-}
 
 # Regenerate compile_commands.json (compilation database) by re-running CMake

@@ -82,7 +82,14 @@ if(NOT CMAKE_CROSSCOMPILING AND BUILD_TESTING)
     find_package(GTest REQUIRED)
     include(GoogleTest)
 
-    set(gtest_discovery_timeout 5)
+    # Bound concurrent link + POST_BUILD test-discovery launches under Ninja so
+    # full rebuilds scale to hundreds/thousands of solutions without flooding
+    # macOS syspolicyd or Windows Defender, while .cpp compilation still uses
+    # all CPU cores.
+    set_property(GLOBAL PROPERTY JOB_POOLS link_pool=4)
+    set(CMAKE_JOB_POOL_LINK link_pool)
+
+    set(gtest_discovery_timeout 60)
     if(
       DEFINED ENV{GTEST_DISCOVERY_TIMEOUT}
       AND NOT "$ENV{GTEST_DISCOVERY_TIMEOUT}" STREQUAL ""
@@ -107,7 +114,7 @@ if(NOT CMAKE_CROSSCOMPILING AND BUILD_TESTING)
       target_compile_definitions(${solution_target} PRIVATE ENABLE_GTEST=1)
       target_link_libraries(
         ${solution_target}
-        PRIVATE GTest::gmock_main CURL::libcurl options coverage
+        PRIVATE GTest::gmock_main options coverage
       )
       # Register every GoogleTest case as its own CTest test. POST_BUILD runs
       # discovery in parallel right after each rebuilt target links, keeping
